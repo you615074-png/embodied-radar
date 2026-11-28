@@ -1636,5 +1636,47 @@
   "explain": "两条机械臂配合完成一件任务，比如一只手压布、一只手折。",
   "first_seen": "2026-11-27",
   "source": "hf-dataset:lerobot/high_quality_folding"
+ },
+ "direct-drive": {
+  "term": "direct-drive",
+  "zh": "直驱",
+  "explain": "电机直接连关节，不靠绳索，反推就能动",
+  "first_seen": "2026-11-28",
+  "source": "gh:open-embodied/deephand"
+ },
+ "tactile taxel": {
+  "term": "tactile taxel",
+  "zh": "触觉单元",
+  "explain": "皮肤上的小传感器，能测压力和方向",
+  "first_seen": "2026-11-28",
+  "source": "gh:open-embodied/deephand"
+ },
+ "retargeting": {
+  "term": "Retargeting",
+  "zh": "动作重定向",
+  "explain": "把人的手部动作翻译成机器人关节能做的动作",
+  "first_seen": "2026-11-28",
+  "source": "arxiv:2611.33579"
+ },
+ "residual rl": {
+  "term": "Residual RL",
+  "zh": "残差强化学习",
+  "explain": "先给一个大致动作，再用 RL 修正小偏差，让它物理上跑得通",
+  "first_seen": "2026-11-28",
+  "source": "arxiv:2611.33579"
+ },
+ "contrastive objective": {
+  "term": "Contrastive Objective",
+  "zh": "对比学习目标",
+  "explain": "让模型分清哪段动作真正跟着视频走，防偷懒作弊",
+  "first_seen": "2026-11-28",
+  "source": "arxiv:2611.28732"
+ },
+ "dataset v2.1": {
+  "term": "Dataset v2.1",
+  "zh": "LeRobot 数据格式",
+  "explain": "HuggingFace 的机器人数据标准，视频加 parquet 记录动作和状态",
+  "first_seen": "2026-11-28",
+  "source": "hf-dataset:lerobot/svla_so101_pickplace"
  }
 }

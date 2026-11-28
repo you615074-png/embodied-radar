@@ -1,0 +1,247 @@
+{
+ "date": "2026-11-28",
+ "headline": "开源触觉灵巧手复刻：2万元造一只",
+ "title_en": "DeepHand: an open-source tactile dexterous hand replicate",
+ "tagline_en": "A 1:1 replica of UCLA's MIDAS hand: 13 direct-drive motors, 283 tactile taxels, MuJoCo model included, ~$3k BOM.",
+ "summary_md": "**What it is.** DeepHand is an open-source, 1:1 replica of the MIDAS Hand from UCLA's RoMeLa lab (Prof. Dennis Hong's group), packaged as a Chinese-community edition with translated docs. It's an anthropomorphic hand: 16 DoF (13 active, 3 passive), 13 Dynamixel XM335 servos driving rigid links directly (no tendons), 283 three-axis tactile taxels across four fingertips, ~700 g, and a bill of materials around $3,000. The repo bundles CAD, BOM, assembly docs, PCB files, a Python control API, a MuJoCo model, and MediaPipe-based teleop.\n\n**Why it matters.** Most open hardware hands either skip touch or use tendon drives, which need re-tensioning and recalibration over a long experimental campaign. This one bets on direct drive plus native tactile sensing, so the hand can be back-driven by hand and gives contact/slip signals at the fingertips. That combination is what learning-based dexterous manipulation papers usually assume but rarely get on a hobbyist budget.\n\n**Can you try it without a robot?** Partly. The MuJoCo model and the retargeting/teleop code can run on a normal machine, but the repo's headline features (tactile feedback, sim2real validation, teleop onto real hardware) all need the physical hand. The license is not stated, and the author/institution behind this replica is unknown, so check authorization before building or reusing anything.",
+ "pick": {
+  "id": "gh:open-embodied/deephand",
+  "kind": "repo",
+  "title": "open-embodied/deephand",
+  "url": "https://github.com/open-embodied/deephand",
+  "authors": [],
+  "license": "",
+  "code_url": "",
+  "signals": {
+   "stars": 230,
+   "daily_rate": 76.7
+  },
+  "topic": "硬件与本体",
+  "one_liner": "开源触觉灵巧手，成本约2万多元，包含仿真和控制代码",
+  "one_liner_en": "An open-source tactile dexterous hand, about $3K to build, with sim and control code",
+  "how_to_try": "没有硬件先跑仓库里的MuJoCo模型；没有明确许可证，先确认授权",
+  "how_to_try_en": "No hardware yet: start with the repo's MuJoCo model. License is missing, so check terms first.",
+  "reason": "直驱加触觉有创新，但约2万多元的硬件门槛和缺失的许可证让新人几乎无法上手，更适合作为概念科普。",
+  "red_flags": [
+   "没有标注许可证，复刻和商用前需确认授权",
+   "作者和机构都未知，只是标称为复刻版",
+   "$3000 BOM 对新人门槛高，必须有硬件才能完整验证",
+   "摘要提到的 arXiv 编号和 MIDAS 原型无法独立核实"
+  ],
+  "final": 6.53,
+  "topic_penalty": 0,
+  "significance": 7,
+  "explainability": 7,
+  "wow": 7,
+  "playable": 5,
+  "openness": 6,
+  "learning_value": 6,
+  "heat": 7.63
+ },
+ "top": [
+  {
+   "id": "gh:open-embodied/deephand",
+   "kind": "repo",
+   "title": "open-embodied/deephand",
+   "url": "https://github.com/open-embodied/deephand",
+   "authors": [],
+   "license": "",
+   "code_url": "",
+   "signals": {
+    "stars": 230,
+    "daily_rate": 76.7
+   },
+   "topic": "硬件与本体",
+   "one_liner": "开源触觉灵巧手，成本约2万多元，包含仿真和控制代码",
+   "one_liner_en": "An open-source tactile dexterous hand, about $3K to build, with sim and control code",
+   "how_to_try": "没有硬件先跑仓库里的MuJoCo模型；没有明确许可证，先确认授权",
+   "how_to_try_en": "No hardware yet: start with the repo's MuJoCo model. License is missing, so check terms first.",
+   "reason": "直驱加触觉有创新，但约2万多元的硬件门槛和缺失的许可证让新人几乎无法上手，更适合作为概念科普。",
+   "red_flags": [
+    "没有标注许可证，复刻和商用前需确认授权",
+    "作者和机构都未知，只是标称为复刻版",
+    "$3000 BOM 对新人门槛高，必须有硬件才能完整验证",
+    "摘要提到的 arXiv 编号和 MIDAS 原型无法独立核实"
+   ],
+   "final": 6.53,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 7,
+   "wow": 7,
+   "playable": 5,
+   "openness": 6,
+   "learning_value": 6,
+   "heat": 7.63
+  },
+  {
+   "id": "arxiv:2611.33579",
+   "kind": "paper",
+   "title": "DexEngine: Scaling Human Demonstrations into Physically Executable Whole-Robot Data",
+   "url": "https://arxiv.org/abs/2611.33579",
+   "authors": [
+    "Wongyun Yu",
+    "Honggeun Kim",
+    "Donguk Lee",
+    "Minchan Kim",
+    "Kyoung Whan Choe",
+    "Minsu Cho"
+   ],
+   "license": "",
+   "code_url": "https://github.com/wongyun-yu/DexEngine",
+   "signals": {
+    "hf_upvotes": 5,
+    "github_stars": 7
+   },
+   "topic": "数据集",
+   "one_liner": "把真人手部操作视频转成机器人手臂能真跑的训练数据，一次生成大量",
+   "one_liner_en": "Turns human hand-demo videos into robot-arm training data that actually runs in simulation.",
+   "how_to_try": "先看项目页演示；数据已放 HuggingFace，可在 Mac 上读数据格式、跑小规模仿真验证，完整重跑需 NVIDIA 卡",
+   "how_to_try_en": "Watch the project page demo, then browse the HuggingFace dataset locally; full pipeline needs an NVIDIA GPU.",
+   "reason": "把人类演示变成可执行整机数据，思路清晰、数据开源，适合学动作重定向与物理校正；但热度低、复现门槛高。",
+   "red_flags": [
+    "热度很低（2 赞、4 星），影响力和社区验证不足",
+    "arXiv 编号 2611 与发布日期异常，可信度待核实",
+    "完整数据生成流程依赖物理仿真与 GPU，Mac 只能看数据不能复现"
+   ],
+   "final": 6.25,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 7,
+   "wow": 6,
+   "playable": 5,
+   "openness": 8,
+   "learning_value": 8,
+   "heat": 3.88
+  },
+  {
+   "id": "arxiv:2611.28732",
+   "kind": "paper",
+   "title": "Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts",
+   "url": "https://arxiv.org/abs/2611.28732",
+   "authors": [
+    "Chendong Xiang",
+    "Chengwen Zhang",
+    "Ruowen Zhao",
+    "Zeyuan Wang",
+    "Shuhe Huang",
+    "Rongxu Cui",
+    "Min Zhao",
+    "Fan Bao"
+   ],
+   "license": "",
+   "code_url": "https://entangle-robotics.github.io/",
+   "signals": {
+    "hf_upvotes": 34,
+    "github_stars": 0
+   },
+   "topic": "VLA与基础模型",
+   "one_liner": "给机器人看一段人类视频，它就能照着做没学过的新任务",
+   "one_liner_en": "A robot watches one human video and performs new tasks without extra training.",
+   "how_to_try": "先看项目页的视频演示；RoboTwin 仿真需要 NVIDIA 显卡或云 GPU，Mac 只能读代码和论文",
+   "how_to_try_en": "Watch demos on the project page first; RoboTwin sim needs an NVIDIA or cloud GPU, so on a Mac just read the code and paper.",
+   "reason": "用人类视频做上下文学习的方向有价值，实验扎实；但复现需要 GPU，新人只能看演示和读代码。",
+   "red_flags": [
+    "发表日期标为 2026-11-25，需核实真实性",
+    "许可证未标注，权重是否开放不明确",
+    "训练依赖视频生成做数据增广，复现成本高"
+   ],
+   "final": 6.21,
+   "topic_penalty": 0.6,
+   "significance": 8,
+   "explainability": 7,
+   "wow": 8,
+   "playable": 4,
+   "openness": 5,
+   "learning_value": 8,
+   "heat": 7.7
+  },
+  {
+   "id": "gh:Huy-Quang-Dao/instantTrack",
+   "kind": "repo",
+   "title": "Huy-Quang-Dao/instantTrack",
+   "url": "https://github.com/Huy-Quang-Dao/instantTrack",
+   "authors": [],
+   "license": "MIT",
+   "code_url": "",
+   "signals": {
+    "stars": 222,
+    "daily_rate": 7.4
+   },
+   "topic": "人形与足式",
+   "one_liner": "在单张显卡上约3分钟训练出人形机器人全身动作跟踪策略",
+   "one_liner_en": "Trains a humanoid whole-body motion-tracking policy in about 3 minutes on one GPU.",
+   "how_to_try": "需 NVIDIA GPU 和 MuJoCo Warp，Mac 上跑不动；可以先看项目页的训练曲线和对比视频",
+   "how_to_try_en": "Needs an NVIDIA GPU with MuJoCo Warp; not runnable on a Mac. Watch the project page videos and curves instead.",
+   "reason": "加速训练很有工程价值，演示直观、代码开源、有对比基线，但需要高端 NVIDIA 显卡，新人只能看不能做。",
+   "red_flags": [
+    "全部实验依赖 RTX 5090 和 MuJoCo Warp，Mac 用户完全无法复现",
+    "作者和机构信息缺失，仅有 222 stars，影响力待观察",
+    "自我修正过的数据口径说明此前测量不够严谨，核心是工程加速而非新算法"
+   ],
+   "final": 6.19,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 7,
+   "wow": 8,
+   "playable": 4,
+   "openness": 8,
+   "learning_value": 7,
+   "heat": 3.73
+  },
+  {
+   "id": "hf-dataset:lerobot/svla_so101_pickplace",
+   "kind": "dataset",
+   "title": "lerobot/svla_so101_pickplace",
+   "url": "https://huggingface.co/datasets/lerobot/svla_so101_pickplace",
+   "authors": [],
+   "license": "apache-2.0",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 1,
+    "hf_likes": 63,
+    "downloads": 28383
+   },
+   "topic": "数据集",
+   "one_liner": "SO-100 机械臂抓取放置的 50 条示范数据，含双视角视频和关节指令",
+   "one_liner_en": "50 demo episodes of a small robot arm picking and placing, with video and joint actions",
+   "how_to_try": "装 LeRobot，用 Mac 的 MPS 跑 ACT 或 Diffusion Policy 训练并在仿真里看结果，也可以在 Colab 里直接训练",
+   "how_to_try_en": "Install LeRobot, train ACT or Diffusion Policy on MPS or Colab, and evaluate in simulation; no robot needed.",
+   "reason": "LeRobot 官方入门数据集，格式规范，是学习模仿学习的好教材，但数据量小，本身没有方法创新。",
+   "red_flags": [
+    "只有 50 条单任务数据，规模很小",
+    "没有配套论文或模型说明，属于示例级数据",
+    "SO-100 真机数据在 Mac 上无法实机复现"
+   ],
+   "final": 5.98,
+   "topic_penalty": 0,
+   "significance": 5,
+   "explainability": 8,
+   "wow": 4,
+   "playable": 8,
+   "openness": 8,
+   "learning_value": 9,
+   "heat": 1.5
+  }
+ ],
+ "trend": {
+  "name_en": "World Action Models for Robot Policy Learning",
+  "name_zh": "世界动作模型（WAM）",
+  "one_liner": "让机器人先在心里预演未来画面，再据此决定现在怎么动。",
+  "one_liner_en": "A robot learns to imagine future frames and uses that imagination to decide how to act.",
+  "momentum": "持续热",
+  "evidence": [],
+  "runner_ups": [
+   {
+    "name_zh": "编码智能体生成机器人策略",
+    "name_en": "Coding-Agent Programmatic Robot Policies",
+    "why": "PyRUA-Dex、SEEK、RoboEvo²、DemoFoundry 多条同时出现"
+   },
+   {
+    "name_zh": "流匹配策略的强化学习后训练",
+    "name_en": "RL Post-Training for Flow-Matching Policies",
+    "why": "iMFPO、FPO、DexEngine 残差 RL 等多条支撑"
+   }
+  ],
+  "streak": 1
+ }
+}
