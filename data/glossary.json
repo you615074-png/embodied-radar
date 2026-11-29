@@ -1678,5 +1678,47 @@
   "explain": "HuggingFace 的机器人数据标准，视频加 parquet 记录动作和状态",
   "first_seen": "2026-11-28",
   "source": "hf-dataset:lerobot/svla_so101_pickplace"
+ },
+ "agent skills": {
+  "term": "Agent Skills",
+  "zh": "智能体技能包",
+  "explain": "给 AI 编码助手看的说明书加脚本，让它会做某类任务",
+  "first_seen": "2026-11-29",
+  "source": "gh:eust-w/open-robotics-plugin"
+ },
+ "hand pose estimation": {
+  "term": "hand pose estimation",
+  "zh": "手部姿态估计",
+  "explain": "从视频里算出每根手指在3D空间的位置",
+  "first_seen": "2026-11-29",
+  "source": "hf-dataset:groundedsi/RoboCap-10k"
+ },
+ "dexterous manipulation": {
+  "term": "Dexterous manipulation",
+  "zh": "灵巧操作",
+  "explain": "用多指手做抓、拧、插等精细动作，比两指夹爪难得多",
+  "first_seen": "2026-11-29",
+  "source": "hf-dataset:RLWRLD/DexBench-datasets"
+ },
+ "mobile manipulator": {
+  "term": "Mobile manipulator",
+  "zh": "移动操作机器人",
+  "explain": "带轮子和躯干、能边走边干活的机器人，不是一个固定机械臂",
+  "first_seen": "2026-11-29",
+  "source": "hf-dataset:RLWRLD/DexBench-datasets"
+ },
+ "speculative execution": {
+  "term": "Speculative Execution",
+  "zh": "投机执行",
+  "explain": "先猜几种可能的未来并算好，等用户真按键就直接用",
+  "first_seen": "2026-11-29",
+  "source": "arxiv:2611.34693"
+ },
+ "input latency": {
+  "term": "Input Latency",
+  "zh": "输入延迟",
+  "explain": "从你按键到画面响应之间卡的那段时间",
+  "first_seen": "2026-11-29",
+  "source": "arxiv:2611.34693"
  }
 }

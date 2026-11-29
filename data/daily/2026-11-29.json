@@ -1,0 +1,236 @@
+{
+ "date": "2026-11-29",
+ "headline": "一个命令把机器人技能装进你的编码助手",
+ "title_en": "Open-Robotics-Plugin: Teach Your Coding Agent MuJoCo & Robotics",
+ "tagline_en": "An adapter that installs DeepMind's robotics skills into Claude Code, Codex, Cursor and more — simulation only.",
+ "summary_md": "**What it is.** `eust-w/open-robotics-plugin` is a community adapter layer. Google DeepMind published a set of robotics skills for its Antigravity tool (`google-deepmind/robotics-antigravity-plugin`, Apache-2.0). Those skills are just `SKILL.md` folders plus Python, so they aren't really tied to one product. This repo takes that content and installs it into Claude Code, Codex CLI, Gemini CLI, Cursor, Windsurf, Cline, Copilot, anything that reads `AGENTS.md`, and even a ChatGPT bundle — with one `orp.py install` command.\n\n**Why it matters.** If you already use a coding agent, you don't need a new IDE to get robotics help. The agent gets instructions for MuJoCo simulation, perception, motion planning, sim-to-real checks and robot bring-up. Every install also carries a real-robot safety rule, and edits to shared files like `CLAUDE.md` are confined to a marked block so your own text stays intact.\n\n**Can you try it without a robot?** Yes — the whole point. The showcase clips are MuJoCo simulation, and the README says plainly that nothing ran on a real robot. On a Mac you can clone it, install into Claude Code, and ask the agent to run the shipped MuJoCo examples. Be aware: the author only verified Claude Code end to end; other targets are \"installer-tested only,\" meaning files are generated correctly but the behavior wasn't confirmed in each product.",
+ "pick": {
+  "id": "gh:eust-w/open-robotics-plugin",
+  "kind": "repo",
+  "title": "eust-w/open-robotics-plugin",
+  "url": "https://github.com/eust-w/open-robotics-plugin",
+  "authors": [],
+  "license": "Apache-2.0",
+  "code_url": "",
+  "signals": {
+   "stars": 141,
+   "daily_rate": 35.2
+  },
+  "topic": "其他",
+  "one_liner": "把机器人技能包装进编码助手，以让 AI 帮你写仿真和规划代码",
+  "one_liner_en": "Install robotics skills into your coding agent so it can write sim and planning code",
+  "how_to_try": "在 Mac 上克隆仓库，用 orp.py 装进 Claude Code，再让它跑 MuJoCo 仿真示例",
+  "how_to_try_en": "Clone it on your Mac, run orp.py install --target claude, then run the MuJoCo sim examples with the agent.",
+  "reason": "本质是技能包的适配层，创新有限，但对没有硬件的 Mac 新人来说，是低成本的 MuJoCo 入门工具。",
+  "red_flags": [
+   "技能内容是从 deepmind 上游改编的适配层，创新有限",
+   "多数目标平台仅做过安装测试，未验证实际可用",
+   "没有真机演示，展示内容只是仿真片段",
+   "公告日期晚于常见的模型知识时间，需要注意真伪"
+  ],
+  "final": 5.92,
+  "topic_penalty": 0,
+  "significance": 4,
+  "explainability": 6,
+  "wow": 4,
+  "playable": 8,
+  "openness": 8,
+  "learning_value": 6,
+  "heat": 6.29
+ },
+ "top": [
+  {
+   "id": "gh:eust-w/open-robotics-plugin",
+   "kind": "repo",
+   "title": "eust-w/open-robotics-plugin",
+   "url": "https://github.com/eust-w/open-robotics-plugin",
+   "authors": [],
+   "license": "Apache-2.0",
+   "code_url": "",
+   "signals": {
+    "stars": 141,
+    "daily_rate": 35.2
+   },
+   "topic": "其他",
+   "one_liner": "把机器人技能包装进编码助手，以让 AI 帮你写仿真和规划代码",
+   "one_liner_en": "Install robotics skills into your coding agent so it can write sim and planning code",
+   "how_to_try": "在 Mac 上克隆仓库，用 orp.py 装进 Claude Code，再让它跑 MuJoCo 仿真示例",
+   "how_to_try_en": "Clone it on your Mac, run orp.py install --target claude, then run the MuJoCo sim examples with the agent.",
+   "reason": "本质是技能包的适配层，创新有限，但对没有硬件的 Mac 新人来说，是低成本的 MuJoCo 入门工具。",
+   "red_flags": [
+    "技能内容是从 deepmind 上游改编的适配层，创新有限",
+    "多数目标平台仅做过安装测试，未验证实际可用",
+    "没有真机演示，展示内容只是仿真片段",
+    "公告日期晚于常见的模型知识时间，需要注意真伪"
+   ],
+   "final": 5.92,
+   "topic_penalty": 0,
+   "significance": 4,
+   "explainability": 6,
+   "wow": 4,
+   "playable": 8,
+   "openness": 8,
+   "learning_value": 6,
+   "heat": 6.29
+  },
+  {
+   "id": "hf-dataset:groundedsi/RoboCap-10k",
+   "kind": "dataset",
+   "title": "groundedsi/RoboCap-10k",
+   "url": "https://huggingface.co/datasets/groundedsi/RoboCap-10k",
+   "authors": [],
+   "license": "cc-by-4.0",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 3,
+    "hf_likes": 12,
+    "downloads": 129055
+   },
+   "topic": "数据集",
+   "one_liner": "一万小时第一视角人手操作视频，带3D手部与头部轨迹和语言标注",
+   "one_liner_en": "10k hours of egocentric human manipulation video with metric 3D hand/head poses and language labels",
+   "how_to_try": "在 Mac 上用 Hugging Face datasets 下载单个 shard，配合 LeRobot 加载查看视频和手部轨迹；训练不现实，做数据探索可以",
+   "how_to_try_en": "On Mac, pull one shard via Hugging Face datasets, load with LeRobot to browse videos and hand poses; exploring is fine, training is not.",
+   "reason": "大规模带度量位姿的第一视角人类操作数据，对具身学习有实用价值；但无硬件新人只能做数据探索，难以真正训练。",
+   "red_flags": [
+    "机构与作者信息不透明，发布日期是未来时间",
+    "数据是人的操作而非机器人，迁移到机器人有 gap",
+    "总量达TB级，Mac 只能看极小子集"
+   ],
+   "final": 5.87,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 8,
+   "wow": 6,
+   "playable": 4,
+   "openness": 7,
+   "learning_value": 7,
+   "heat": 3.0
+  },
+  {
+   "id": "gh:xyangzhou/WorldLeague",
+   "kind": "repo",
+   "title": "xyangzhou/WorldLeague",
+   "url": "https://github.com/xyangzhou/WorldLeague",
+   "authors": [],
+   "license": "MIT",
+   "code_url": "",
+   "signals": {
+    "stars": 22,
+    "daily_rate": 3.7
+   },
+   "topic": "世界模型与仿真",
+   "one_liner": "用60个仿真家务任务，统一评比三种具身智能系统能自主完成多少物理目标",
+   "one_liner_en": "A 60-task simulated household benchmark that scores how far embodied AI systems get toward physical goals",
+   "how_to_try": "在Mac上安装WorldHarness和仿真环境跑小规模评测，或从Hugging Face加载轨迹数据复现打分",
+   "how_to_try_en": "Install WorldHarness plus the sim on Mac to run a few tasks, or load HF trajectories and recompute scores",
+   "reason": "统一评测VLM、VLA、WAM完成物理目标的能力，揭示‘答对问题却零进展’这个反直觉现象，思路有价值；Mac可跑仿真，适合入门学习评测方法。",
+   "red_flags": [
+    "仓库仅有21颗星，且star增速偏低，影响力尚未验证",
+    "GitHub上的README内容很少，核心代码和评测框架WorldHarness放在独立项目页，能否复现存疑",
+    "纯仿真评测，与真实机器人的关联度未知"
+   ],
+   "final": 5.85,
+   "topic_penalty": 0.6,
+   "significance": 7,
+   "explainability": 8,
+   "wow": 5,
+   "playable": 7,
+   "openness": 8,
+   "learning_value": 8,
+   "heat": 2.71
+  },
+  {
+   "id": "hf-dataset:RLWRLD/DexBench-datasets",
+   "kind": "dataset",
+   "title": "RLWRLD/DexBench-datasets",
+   "url": "https://huggingface.co/datasets/RLWRLD/DexBench-datasets",
+   "authors": [],
+   "license": "cc-by-4.0",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 2,
+    "hf_likes": 3,
+    "downloads": 2152
+   },
+   "topic": "数据集",
+   "one_liner": "一个双臂灵巧手机器人的15类操作示范数据集，共3600段视频",
+   "one_liner_en": "A 3,600-episode demonstration dataset of 15 dual-arm dexterous manipulation tasks",
+   "how_to_try": "Mac上用pip装lerobot，下载单任务子集，用LeRobotDataset读取并可视化关节与视频；训练大模型不现实",
+   "how_to_try_en": "On Mac, pip install lerobot, download one task folder, load with LeRobotDataset and visualize frames/joints; full training is out of reach.",
+   "reason": "真实灵巧双臂移动操作示范数据，格式规范、许可宽松，适合学数据格式与模仿学习；但无基线结果，训练门槛高。",
+   "red_flags": [
+    "只有示范数据，没有配套策略代码或基准结果",
+    "66维关节+四路相机，普通Mac几乎无法训练，只能看数据",
+    "发布日期2026-11，热度很低，社区验证不足"
+   ],
+   "final": 5.65,
+   "topic_penalty": 0,
+   "significance": 6,
+   "explainability": 7,
+   "wow": 4,
+   "playable": 6,
+   "openness": 8,
+   "learning_value": 7,
+   "heat": 2.38
+  },
+  {
+   "id": "arxiv:2611.34693",
+   "kind": "paper",
+   "title": "ShowNow: Fine-Grained Speculative Streaming for Responsive World Models",
+   "url": "https://arxiv.org/abs/2611.34693",
+   "authors": [
+    "Yiren Song",
+    "Guian Fang",
+    "Mike Zheng Shou"
+   ],
+   "license": "",
+   "code_url": "https://github.com/showlab/ShowNow",
+   "signals": {
+    "hf_upvotes": 22,
+    "github_stars": 10
+   },
+   "topic": "世界模型与仿真",
+   "one_liner": "让交互式世界模型在播放视频时提前算好下一步，按键响应快约三倍",
+   "one_liner_en": "An interactive world model precomputes likely next futures during playback, cutting input lag ~3x.",
+   "how_to_try": "需要单张 H100 才能跑到 16fps，Mac 无法复现；只能看 GitHub 项目页视频，或读代码理解投机解码思路。",
+   "how_to_try_en": "Needs one H100 to hit 16fps; a Mac can't run it. Watch the demo videos on the repo and read the code to grasp speculative streaming.",
+   "reason": "思路清晰、延迟指标扎实，适合讲投机流式生成概念；但门槛高、无法上手、开放度一般。",
+   "red_flags": [
+    "5B 模型需 H100 才能实时，普通机器无实际体验途径",
+    "摘要未给出视觉保真度与长时一致性的具体下降幅度",
+    "代码仓库仅 3 星、未标注许可证，成熟度存疑"
+   ],
+   "final": 5.06,
+   "topic_penalty": 0.6,
+   "significance": 6,
+   "explainability": 8,
+   "wow": 6,
+   "playable": 2,
+   "openness": 5,
+   "learning_value": 7,
+   "heat": 6.79
+  }
+ ],
+ "trend": {
+  "name_en": "World Action Models for Robot Policy Learning",
+  "name_zh": "世界动作模型（WAM）",
+  "one_liner": "让机器人先在心里预演未来画面和动作，再决定怎么动手。",
+  "one_liner_en": "Let robots imagine future frames and actions in their head before acting.",
+  "momentum": "持续热",
+  "evidence": [],
+  "runner_ups": [
+   {
+    "name_zh": "流式世界模型推理加速",
+    "name_en": "Speculative Streaming for World Models",
+    "why": "ShowNow 用投机执行把世界模型交互延迟降到三分之一"
+   },
+   {
+    "name_zh": "编码智能体机器人调度",
+    "name_en": "Coding-Agent Robot Harnesses",
+    "why": "open-robotics-plugin、agent-home-robot-hub 等把机器人技能封装给编码助手"
+   }
+  ],
+  "streak": 2
+ }
+}
