@@ -1720,5 +1720,54 @@
   "explain": "从你按键到画面响应之间卡的那段时间",
   "first_seen": "2026-11-29",
   "source": "arxiv:2611.34693"
+ },
+ "human-robot interaction": {
+  "term": "Human-Robot Interaction",
+  "zh": "人机交互",
+  "explain": "机器人和人共享空间时怎么配合、避让、交接。",
+  "first_seen": "2026-11-30",
+  "source": "hf-dataset:configinc/HABIT"
+ },
+ "system-1 decision model": {
+  "term": "System-1 decision model",
+  "zh": "快思考决策模型",
+  "explain": "像条件反射一样，看一眼就立刻给出动作，不反复推理。",
+  "first_seen": "2026-11-30",
+  "source": "arxiv:2611.37375"
+ },
+ "open-vocabulary options": {
+  "term": "Open-vocabulary options",
+  "zh": "开放词表选项",
+  "explain": "候选动作是模型现编的自然语言句子，不是固定的动作表。",
+  "first_seen": "2026-11-30",
+  "source": "arxiv:2611.37375"
+ },
+ "permutation-equivariant head": {
+  "term": "Permutation-equivariant head",
+  "zh": "置换等变注意力头",
+  "explain": "候选顺序打乱后，每个选项的得分不变。",
+  "first_seen": "2026-11-30",
+  "source": "arxiv:2611.37375"
+ },
+ "libero benchmark": {
+  "term": "LIBERO benchmark",
+  "zh": "LIBERO 仿真基准",
+  "explain": "一组用仿真机械臂做的操作任务，用来测评机器人策略的学习能力。",
+  "first_seen": "2026-11-30",
+  "source": "hf-dataset:lerobot/libero"
+ },
+ "pdms": {
+  "term": "PDMS",
+  "zh": "规划驾驶模型分数",
+  "explain": "NAVSIM 仿真里综合考安全与舒适的打分",
+  "first_seen": "2026-11-30",
+  "source": "arxiv:2611.35081"
+ },
+ "grpo": {
+  "term": "GRPO",
+  "zh": "组相对策略优化",
+  "explain": "用组内对比来强化学习调优模型的方法",
+  "first_seen": "2026-11-30",
+  "source": "arxiv:2611.35081"
  }
 }

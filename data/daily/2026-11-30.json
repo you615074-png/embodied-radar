@@ -1,0 +1,250 @@
+{
+ "date": "2026-11-30",
+ "headline": "π0.5 开源：能看会动的机器人基础模型",
+ "title_en": "π0.5 on LeRobot: A VLA base model you can fine-tune",
+ "tagline_en": "Physical Intelligence's open-world VLA, now in LeRobot, with only the flow-matching action head released.",
+ "summary_md": "Per the model card, π₀.₅ (Pi05) is a Vision-Language-Action (VLA) model from Physical Intelligence that takes multi-view images, robot state, and an optional language instruction, and outputs continuous actions. It was co-trained on robot demonstrations and large-scale multimodal data so it can generalize to unseen real-world environments and long-horizon tasks. The checkpoint `lerobot/pi05_base` is the LeRobot port, and it's meant as a base model to fine-tune on your own data.\n\nWhy it matters: π₀.₅ is one of the more important open VLA releases, and having it in LeRobot's training/inference framework lowers the barrier to experimenting with VLA fine-tuning. The catch is that only the flow-matching action head is released here; subtask prediction, action tokenization, and RL components from the original work were not released upstream, per the model card. The license is Gemma, which has commercial-use restrictions.\n\nCan you try it without a robot? Partly. You can install `lerobot[pi]` on a Mac, load the policy, and run `select_action` on a dataset like `lerobot/libero` to see the inference API in action. But the card notes real inference needs CUDA, and a 16GB Apple Silicon machine likely can't run the full model comfortably, so plan on a cloud GPU for anything beyond reading the code.",
+ "pick": {
+  "id": "hf-model:lerobot/pi05_base",
+  "kind": "model",
+  "title": "lerobot/pi05_base",
+  "url": "https://huggingface.co/lerobot/pi05_base",
+  "authors": [],
+  "license": "gemma",
+  "code_url": "",
+  "signals": {
+   "hf_trending": 5,
+   "hf_likes": 125,
+   "downloads": 23104
+  },
+  "topic": "VLA与基础模型",
+  "one_liner": "能看会动的开源机器人基础模型，可直接微调。",
+  "one_liner_en": "An open vision-language-action robot model you can fine-tune on your own tasks.",
+  "how_to_try": "Mac 可以装 lerobot 读代码、在 libero 数据上跑推理，但实际运行要 CUDA，建议租云 GPU。",
+  "how_to_try_en": "On Mac you can install lerobot to read code and run tiny inference on libero data, but real runs need CUDA; rent a cloud GPU.",
+  "reason": "π0.5 是 VLA 方向的重要开源节点，可玩性受限于算力和不完整开源，适合作为理解 VLA 的学习入口。",
+  "red_flags": [
+   "只开源了 flow-matching 动作头，子任务预测、动作分词、RL 都没放出来",
+   "许可证是 gemma，商用有限制",
+   "真实推理需要 CUDA 显存，Mac 16GB 基本跑不动完整模型"
+  ],
+  "final": 6.21,
+  "topic_penalty": 0,
+  "significance": 8,
+  "explainability": 7,
+  "wow": 7,
+  "playable": 4,
+  "openness": 6,
+  "learning_value": 8,
+  "heat": 3.88
+ },
+ "top": [
+  {
+   "id": "hf-model:lerobot/pi05_base",
+   "kind": "model",
+   "title": "lerobot/pi05_base",
+   "url": "https://huggingface.co/lerobot/pi05_base",
+   "authors": [],
+   "license": "gemma",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 5,
+    "hf_likes": 125,
+    "downloads": 23104
+   },
+   "topic": "VLA与基础模型",
+   "one_liner": "能看会动的开源机器人基础模型，可直接微调。",
+   "one_liner_en": "An open vision-language-action robot model you can fine-tune on your own tasks.",
+   "how_to_try": "Mac 可以装 lerobot 读代码、在 libero 数据上跑推理，但实际运行要 CUDA，建议租云 GPU。",
+   "how_to_try_en": "On Mac you can install lerobot to read code and run tiny inference on libero data, but real runs need CUDA; rent a cloud GPU.",
+   "reason": "π0.5 是 VLA 方向的重要开源节点，可玩性受限于算力和不完整开源，适合作为理解 VLA 的学习入口。",
+   "red_flags": [
+    "只开源了 flow-matching 动作头，子任务预测、动作分词、RL 都没放出来",
+    "许可证是 gemma，商用有限制",
+    "真实推理需要 CUDA 显存，Mac 16GB 基本跑不动完整模型"
+   ],
+   "final": 6.21,
+   "topic_penalty": 0,
+   "significance": 8,
+   "explainability": 7,
+   "wow": 7,
+   "playable": 4,
+   "openness": 6,
+   "learning_value": 8,
+   "heat": 3.88
+  },
+  {
+   "id": "hf-dataset:configinc/HABIT",
+   "kind": "dataset",
+   "title": "configinc/HABIT",
+   "url": "https://huggingface.co/datasets/configinc/HABIT",
+   "authors": [],
+   "license": "cc-by-4.0",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 1,
+    "hf_likes": 10,
+    "downloads": 113209
+   },
+   "topic": "数据集",
+   "one_liner": "每段都有真人在场的机器人操作数据集，教机器人学会避让和配合人。",
+   "one_liner_en": "A robot manipulation dataset where a human is always present, teaching robots to coordinate with people.",
+   "how_to_try": "在 Mac 上用 LeRobot 加载该数据集，跑可视化回放和数据处理；训练 VLA 需要云 GPU。",
+   "how_to_try_en": "Load it with LeRobot on Mac for episode visualization and preprocessing; VLA training needs cloud GPU.",
+   "reason": "切入人机共存盲区，规模大且开源可查，但训练门槛高、来源不明，适合讲解不宜上手。",
+   "red_flags": [
+    "作者与机构未知，真实性待核实",
+    "未说明采集硬件和真机型号，复现性存疑",
+    "无硬件者只能看数据，无法验证结论"
+   ],
+   "final": 6.17,
+   "topic_penalty": 0,
+   "significance": 8,
+   "explainability": 8,
+   "wow": 7,
+   "playable": 5,
+   "openness": 7,
+   "learning_value": 7,
+   "heat": 1.5
+  },
+  {
+   "id": "arxiv:2611.37375",
+   "kind": "paper",
+   "title": "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model",
+   "url": "https://arxiv.org/abs/2611.37375",
+   "authors": [
+    "1 Team",
+    "Junhao Shen",
+    "Mingqi Gao",
+    "Zishan Xu",
+    "Enjun Du",
+    "Zirong Chen",
+    "Xinye Li",
+    "Jinyang Huang"
+   ],
+   "license": "",
+   "code_url": "https://github.com/LightDecision/lightdecision-1",
+   "signals": {
+    "hf_upvotes": 36,
+    "github_stars": 6
+   },
+   "topic": "VLA与基础模型",
+   "one_liner": "一个4B/27B的开源模型，看一张图就能给一堆候选动作分别打概率分。",
+   "one_liner_en": "An open 4B/27B vision-language model that scores a list of candidate actions by probability in one pass.",
+   "how_to_try": "只有Mac的话，可读论文与项目页理解“选项打分”的思路；27B模型无法在本地运行，需要云GPU。",
+   "how_to_try_en": "On a Mac, read the paper and project page to grasp option-scoring; the 27B model needs cloud GPUs, not local.",
+   "reason": "思路清晰、可解释性好，适合学“选项打分式决策”，但热度低、演示弱、本地跑不动。",
+   "red_flags": [
+    "未标注许可证",
+    "只有36个HF赞、6个star，热度偏低",
+    "arXiv编号与日期可疑，需核实真实性",
+    "仅有基准分数，缺少直观演示视频"
+   ],
+   "final": 6.1,
+   "topic_penalty": 0,
+   "significance": 6,
+   "explainability": 7,
+   "wow": 5,
+   "playable": 5,
+   "openness": 5,
+   "learning_value": 7,
+   "heat": 7.82
+  },
+  {
+   "id": "hf-dataset:lerobot/libero",
+   "kind": "dataset",
+   "title": "lerobot/libero",
+   "url": "https://huggingface.co/datasets/lerobot/libero",
+   "authors": [],
+   "license": "apache-2.0",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 1,
+    "hf_likes": 34,
+    "downloads": 27572
+   },
+   "topic": "数据集",
+   "one_liner": "把 LIBERO 仿真任务转成 LeRobot 标准格式的机器人操作数据集",
+   "one_liner_en": "A LeRobot-format version of the LIBERO simulated robot manipulation dataset.",
+   "how_to_try": "克隆 LIBERO 仿真和 LeRobot 库，在 Mac 上用 MPS 跑脚本加载数据，并训练小策略复现。",
+   "how_to_try_en": "Clone LIBERO sim and LeRobot, load the data on Mac with MPS, and train a small policy to reproduce results.",
+   "reason": "入门练手的好数据集，License 宽松、下载量大、有仿真可跑；但只是格式转换，创新性普通，值得当教程素材而非重大进展。",
+   "red_flags": [
+    "只是已有 LIBERO 数据的格式转换，没有新方法",
+    "缺论文和说明，任务描述很少"
+   ],
+   "final": 5.89,
+   "topic_penalty": 0,
+   "significance": 6,
+   "explainability": 7,
+   "wow": 4,
+   "playable": 7,
+   "openness": 9,
+   "learning_value": 8,
+   "heat": 1.5
+  },
+  {
+   "id": "arxiv:2611.35081",
+   "kind": "paper",
+   "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
+   "url": "https://arxiv.org/abs/2611.35081",
+   "authors": [
+    "Mingxiao Li",
+    "Zhijian Shu",
+    "Wei Yin",
+    "Jiawei Xu",
+    "Mingkai Jia",
+    "Alan Liang",
+    "Zhizhou Zhong",
+    "Shiyao Li"
+   ],
+   "license": "",
+   "code_url": "https://github.com/GarlicBa/EponaX",
+   "signals": {
+    "hf_upvotes": 93,
+    "github_stars": 6
+   },
+   "topic": "导航与自动驾驶",
+   "one_liner": "把预测未来的世界模型压缩到车端，让自动驾驶实时规划轨迹",
+   "one_liner_en": "Compresses world-action models for real-time onboard autonomous driving planning",
+   "how_to_try": "基本玩不了：需 35K 小时驾驶数据和车载算力，Mac 无法复现；只能读论文看 demo",
+   "how_to_try_en": "Not feasible on a Mac: needs 35K hours of driving data and onboard compute; read the paper and demos only",
+   "reason": "工程扎实的自动驾驶世界模型落地工作，但需海量数据与车载算力，无硬件新人几乎无法上手，且偏离机器人本体方向。",
+   "red_flags": [
+    "聚焦自动驾驶而非机器人本体，与本账号人形/操作主线偏离",
+    "无许可证说明，代码是否开源不明，GitHub 仅 6 星",
+    "必须先有大规模多摄像头驾驶数据，新人完全无法复现"
+   ],
+   "final": 5.88,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 6,
+   "wow": 6,
+   "playable": 2,
+   "openness": 4,
+   "learning_value": 6,
+   "heat": 9.84
+  }
+ ],
+ "trend": {
+  "name_en": "World Action Models for Robot Policy Learning",
+  "name_zh": "世界动作模型（WAM）",
+  "one_liner": "让机器人先在脑子里预演未来画面和动作，再决定怎么动，比纯模仿更稳更泛化。",
+  "one_liner_en": "A model that imagines future frames and actions together before a robot acts, making policies more robust.",
+  "momentum": "持续热",
+  "evidence": [],
+  "runner_ups": [
+   {
+    "name_zh": "VLA 强化学习后训练",
+    "name_en": "RL Post-training for VLAs",
+    "why": "单层微调、离策略 RL 夺冠、Agentic RL 多条并发，均指向用 RL 补 VLA 短板。"
+   },
+   {
+    "name_zh": "世界模型的记忆机制",
+    "name_en": "Memory for World Models",
+    "why": "网格记忆、内外源记忆、视觉记忆 token 多篇同时出现，都在治长时不一致。"
+   }
+  ],
+  "streak": 3
+ }
+}
