@@ -1769,5 +1769,61 @@
   "explain": "用组内对比来强化学习调优模型的方法",
   "first_seen": "2026-11-30",
   "source": "arxiv:2611.35081"
+ },
+ "latent diffusion model": {
+  "term": "Latent Diffusion Model",
+  "zh": "潜空间扩散模型",
+  "explain": "在压缩特征空间里一步步去噪，生成对应画面的图像模型。",
+  "first_seen": "2026-12-01",
+  "source": "arxiv:2611.38268"
+ },
+ "counterfactual reasoning": {
+  "term": "Counterfactual Reasoning",
+  "zh": "反事实推理",
+  "explain": "推演训练时没见过的情况，问“如果不是这样会怎样”。",
+  "first_seen": "2026-12-01",
+  "source": "arxiv:2611.38268"
+ },
+ "scene program": {
+  "term": "Scene Program",
+  "zh": "场景程序",
+  "explain": "把物体位置和物理属性写成可执行代码，能改能算",
+  "first_seen": "2026-12-01",
+  "source": "arxiv:2611.37932"
+ },
+ "video diffusion prior": {
+  "term": "Video Diffusion Prior",
+  "zh": "视频生成先验",
+  "explain": "预训练视频模型自带的画面与运动常识，用来补细节",
+  "first_seen": "2026-12-01",
+  "source": "arxiv:2611.37932"
+ },
+ "vla2agent": {
+  "term": "VLA2Agent",
+  "zh": "VLA蒸馏给智能体",
+  "explain": "用VLA演示的末端位姿监督大模型学会预测动作",
+  "first_seen": "2026-12-01",
+  "source": "hf-model:sensenova/SenseNova-RoboRSI-27B"
+ },
+ "umi handheld gripper": {
+  "term": "UMI handheld gripper",
+  "zh": "手持夹爪采集",
+  "explain": "人手拿夹爪演示动作，录下来当作机械臂的训练数据",
+  "first_seen": "2026-12-01",
+  "source": "hf-dataset:TacVerse/TacVerse"
+ },
+ "differentiable terrain lookup": {
+  "term": "Differentiable Terrain Lookup",
+  "zh": "可微地形查询",
+  "explain": "地形不靠学，直接从仿真里查高度并保留梯度，台阶边缘不会被抹平",
+  "first_seen": "2026-12-01",
+  "source": "gh:leggedrobotics/terrain-grounded-imagination"
+ },
+ "foothold perception": {
+  "term": "Foothold Perception",
+  "zh": "落脚点感知",
+  "explain": "策略只看脚即将踩的那一小块地形，而不是整张地图",
+  "first_seen": "2026-12-01",
+  "source": "gh:leggedrobotics/terrain-grounded-imagination"
  }
 }

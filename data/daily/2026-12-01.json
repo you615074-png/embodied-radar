@@ -1,0 +1,295 @@
+{
+ "date": "2026-12-01",
+ "headline": "会预演的世界模型PAN 2",
+ "title_en": "PAN 2: A World Model That Thinks First, Then Simulates",
+ "tagline_en": "An open-source world model that combines an LLM and a latent diffusion model to predict action outcomes.",
+ "summary_md": "PAN 2 is a new open-source world model from the PAN Team (Jiuhai Chen, Mingkai Deng, Zeyu Feng, and colleagues). A world model is a system that predicts what will happen next if an agent takes an action, so the agent can plan without trying things in the real world.\n\nWhat makes PAN 2 different is that it splits the job in two. A pretrained large language model predicts the next *conceptual* state — a structured, time-grounded description of what happens. A latent diffusion model, trained from scratch on large-scale visual data, predicts the matching *perceptual* state — what the scene looks like. These two parts work together in what the authors call a generative latent prediction (GLP) architecture. The idea is that an agent should reason about both “what happens” and “what it looks like,” and check its predictions against observations.\n\nThe authors evaluate PAN 2 on a six-dimension benchmark they built for physical intelligence (6D-PI). Per the paper, PAN 2 scores 84.5% on 6D-PI, competitive with or better than leading open-weight and proprietary baselines, and achieves 34.0% full-plan completion with 75.1% step completion. Removing either the LLM or the LDM causes full-plan completion to drop to 0%, which suggests both parts matter.\n\nCan you try it without a robot? Partly. The code is on GitHub (118 stars) and there is a project page, so you can read the architecture and maybe run small-scale inference on a Mac. Training the full latent diffusion model, however, is not realistic on a 16GB Apple Silicon machine — the paper reports from-scratch pretraining on large-scale visual data, which needs serious GPU resources.",
+ "pick": {
+  "id": "arxiv:2611.38268",
+  "kind": "paper",
+  "title": "PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning",
+  "url": "https://arxiv.org/abs/2611.38268",
+  "authors": [
+   "PAN Team",
+   "Jiuhai Chen",
+   "Mingkai Deng",
+   "Zeyu Feng",
+   "Yi Gu",
+   "Matt Gwilliam",
+   "Guangyi Liu",
+   "Hongyi Xu"
+  ],
+  "license": "",
+  "code_url": "https://github.com/ifm-ai/PAN2",
+  "signals": {
+   "hf_upvotes": 20,
+   "github_stars": 118
+  },
+  "topic": "世界模型与仿真",
+  "one_liner": "一个会“预演”的世界模型：先想会发生什么，再画出画面，检查计划是否可行。",
+  "one_liner_en": "An open-source world model that predicts what will happen and what it looks like, then checks plans step by step.",
+  "how_to_try": "项目页若有演示可先在浏览器看；Mac 上可跑小规模推理，完整 LDM 训练不现实。",
+  "how_to_try_en": "Watch demos on the project page first; small inference may run on Mac, but full LDM training needs GPUs.",
+  "reason": "把概念推理与画面预测结合做世界模型，思路清晰、有基准，适合学世界模型概念；但硬件门槛偏高、创新度中等。",
+  "red_flags": [
+   "许可证未标注，开源程度存疑",
+   "自评 6D-PI 基准，外部可比性待验证",
+   "架构组合（LLM+LDM）思路不算全新，增益幅度需核实"
+  ],
+  "final": 6.64,
+  "topic_penalty": 0,
+  "significance": 7,
+  "explainability": 7,
+  "wow": 6,
+  "playable": 6,
+  "openness": 6,
+  "learning_value": 8,
+  "heat": 6.6
+ },
+ "top": [
+  {
+   "id": "arxiv:2611.38268",
+   "kind": "paper",
+   "title": "PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning",
+   "url": "https://arxiv.org/abs/2611.38268",
+   "authors": [
+    "PAN Team",
+    "Jiuhai Chen",
+    "Mingkai Deng",
+    "Zeyu Feng",
+    "Yi Gu",
+    "Matt Gwilliam",
+    "Guangyi Liu",
+    "Hongyi Xu"
+   ],
+   "license": "",
+   "code_url": "https://github.com/ifm-ai/PAN2",
+   "signals": {
+    "hf_upvotes": 20,
+    "github_stars": 118
+   },
+   "topic": "世界模型与仿真",
+   "one_liner": "一个会“预演”的世界模型：先想会发生什么，再画出画面，检查计划是否可行。",
+   "one_liner_en": "An open-source world model that predicts what will happen and what it looks like, then checks plans step by step.",
+   "how_to_try": "项目页若有演示可先在浏览器看；Mac 上可跑小规模推理，完整 LDM 训练不现实。",
+   "how_to_try_en": "Watch demos on the project page first; small inference may run on Mac, but full LDM training needs GPUs.",
+   "reason": "把概念推理与画面预测结合做世界模型，思路清晰、有基准，适合学世界模型概念；但硬件门槛偏高、创新度中等。",
+   "red_flags": [
+    "许可证未标注，开源程度存疑",
+    "自评 6D-PI 基准，外部可比性待验证",
+    "架构组合（LLM+LDM）思路不算全新，增益幅度需核实"
+   ],
+   "final": 6.64,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 7,
+   "wow": 6,
+   "playable": 6,
+   "openness": 6,
+   "learning_value": 8,
+   "heat": 6.6
+  },
+  {
+   "id": "arxiv:2611.37932",
+   "kind": "paper",
+   "title": "Mundo: Towards Customizable World Models",
+   "url": "https://arxiv.org/abs/2611.37932",
+   "authors": [
+    "Yihang Luo",
+    "Zunnan Xu",
+    "Shangchen Zhou",
+    "Yushi Lan",
+    "Kang Liao",
+    "Zerui Gong",
+    "Xiao-Ming Wu",
+    "Qingyi Tao"
+   ],
+   "license": "",
+   "code_url": "https://github.com/Luo-Yihang/Mundo",
+   "signals": {
+    "hf_upvotes": 43,
+    "github_stars": 368
+   },
+   "topic": "世界模型与仿真",
+   "one_liner": "把场景变成可编辑的程序，用物理规则驱动生成视频",
+   "one_liner_en": "Turns a scene into an editable program that a physics engine drives to render video",
+   "how_to_try": "项目页看示例视频；主要推理需较大算力，Mac 上难以跑通，可先读代码理解场景程序结构",
+   "how_to_try_en": "Watch demos on the project page; full inference needs heavy GPU, so on Mac just skim the code to learn the scene-program idea",
+   "reason": "用可编辑场景程序分离几何与外观再驱动视频生成，思路清晰、学习价值高，但算力门槛对无硬件新人不友好。",
+   "red_flags": [
+    "arXiv 编号与发布时间可疑，需核实真实性",
+    "未标注许可证，权重和代码可用范围不明",
+    "无可直接运行的轻量 demo"
+   ],
+   "final": 6.51,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 6,
+   "wow": 7,
+   "playable": 4,
+   "openness": 6,
+   "learning_value": 8,
+   "heat": 8.2
+  },
+  {
+   "id": "hf-model:sensenova/SenseNova-RoboRSI-27B",
+   "kind": "model",
+   "title": "sensenova/SenseNova-RoboRSI-27B",
+   "url": "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B",
+   "authors": [],
+   "license": "apache-2.0",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 8,
+    "hf_likes": 28,
+    "downloads": 346
+   },
+   "topic": "VLA与基础模型",
+   "one_liner": "一个27B视觉语言模型，会调用VLA、审查轨迹、写代码控制机械臂",
+   "one_liner_en": "A 27B vision-language model that calls VLA policies, reviews trajectories, and writes code to control robot arms.",
+   "how_to_try": "27B权重Mac跑不动；可先在GitHub看RoboDojo仿真代码与demo视频，云GPU或量化GGUF偶尔试推理",
+   "how_to_try_en": "27B won't fit 16GB Mac. Read the GitHub RoboDojo harness and demos first; try quantized GGUF inference only on cloud GPU.",
+   "reason": "思路新颖，分层用VLA加代码纠错，且有真机零数据迁移演示；但27B门槛高，新人只能看代码和视频。",
+   "red_flags": [
+    "机构与作者信息缺失",
+    "发布日期2026-11为未来时间，真实性待核",
+    "27B权重对16GB Mac几乎不可跑",
+    "榜单对比对象含GPT-6 Astra，需谨慎看待"
+   ],
+   "final": 6.02,
+   "topic_penalty": 0.6,
+   "significance": 7,
+   "explainability": 7,
+   "wow": 8,
+   "playable": 5,
+   "openness": 8,
+   "learning_value": 8,
+   "heat": 4.76
+  },
+  {
+   "id": "hf-dataset:TacVerse/TacVerse",
+   "kind": "dataset",
+   "title": "TacVerse/TacVerse",
+   "url": "https://huggingface.co/datasets/TacVerse/TacVerse",
+   "authors": [],
+   "license": "cc-by-sa-4.0",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 2,
+    "hf_likes": 29,
+    "downloads": 108239
+   },
+   "topic": "数据集",
+   "one_liner": "带触觉传感器和双机械臂的多场景操作数据集，每帧包含四路触觉图像",
+   "one_liner_en": "A multi-scene bimanual manipulation dataset with four tactile image streams per frame",
+   "how_to_try": "在 Mac 上用 LeRobot 加载 HF 数据集，可视化触觉与相机流；训练需云 GPU",
+   "how_to_try_en": "Load the HF dataset with LeRobot on Mac to visualize tactile+camera streams; training needs cloud GPU",
+   "reason": "触觉+双臂的开放数据集，入门学习价值高，但需触觉硬件，只能读数据不能复现采集",
+   "red_flags": [
+    "作者和机构信息缺失，来源不清",
+    "发布日期 2026-09，时间存疑",
+    "无触觉硬件则只能看数据，无法复现采集"
+   ],
+   "final": 5.9,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 6,
+   "wow": 6,
+   "playable": 5,
+   "openness": 8,
+   "learning_value": 8,
+   "heat": 2.38
+  },
+  {
+   "id": "gh:leggedrobotics/terrain-grounded-imagination",
+   "kind": "repo",
+   "title": "leggedrobotics/terrain-grounded-imagination",
+   "url": "https://github.com/leggedrobotics/terrain-grounded-imagination",
+   "authors": [],
+   "license": "MIT",
+   "code_url": "",
+   "signals": {
+    "stars": 260,
+    "daily_rate": 16.0
+   },
+   "topic": "强化学习",
+   "one_liner": "在学到的世界模型里训练四足和人形机器人走复杂地形",
+   "one_liner_en": "Training legged and humanoid robots to walk rough terrain inside a learned world model",
+   "how_to_try": "需要 Isaac Lab + RTX PRO 6000 级显卡训练 7.5 小时，Mac 跑不动；只能看项目页视频和读代码理解思路。",
+   "how_to_try_en": "Needs Isaac Lab and an RTX PRO 6000-class GPU (~7.5h training). On a Mac you can only watch demos and read the code.",
+   "reason": "思路清晰、开放 MIT 代码，世界模型+地形接地有教学价值；但算力门槛极高，纯新人只能读不能玩。",
+   "red_flags": [
+    "训练需 8192 并行环境和高端专业显卡，普通用户无法复现",
+    "发布日期 2026-11 偏未来，热度数据可信度存疑",
+    "摘要中表格/图占位为空，演示效果无法核实"
+   ],
+   "final": 5.86,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 6,
+   "wow": 7,
+   "playable": 2,
+   "openness": 8,
+   "learning_value": 8,
+   "heat": 4.96
+  }
+ ],
+ "trend": {
+  "name_en": "World Action Models for Robot Policy Learning",
+  "name_zh": "世界动作模型（WAM）",
+  "one_liner": "让机器人在脑内先模拟几步再动手，把预测世界和出动作合成一个模型。",
+  "one_liner_en": "A model that imagines what will happen next and picks the robot action in one joint step.",
+  "momentum": "持续热",
+  "evidence": [
+   {
+    "kind": "paper",
+    "title": "Endogenous and Exogenous Memory for World Action Models",
+    "url": "https://arxiv.org/abs/2611.35690",
+    "one_liner_en": "Adds two complementary memories to a world action model so robots recall early frames and unexpected events."
+   },
+   {
+    "kind": "repo",
+    "title": "leggedrobotics/terrain-grounded-imagination",
+    "url": "https://github.com/leggedrobotics/terrain-grounded-imagination",
+    "one_liner_en": "Training legged and humanoid robots to walk rough terrain inside a learned world model"
+   },
+   {
+    "kind": "paper",
+    "title": "A Mesh to Remember: Persistent Appearance for Interactive Video Worlds",
+    "url": "https://arxiv.org/abs/2611.32445",
+    "one_liner_en": "A mesh-based memory that keeps object appearance persistent in video world models, in real time."
+   },
+   {
+    "kind": "paper",
+    "title": "MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory",
+    "url": "https://arxiv.org/abs/2611.37359",
+    "one_liner_en": "Adds a geometry-aligned memory bank to generative world renderers so scenes stay consistent over time."
+   },
+   {
+    "kind": "paper",
+    "title": "SE-JEPA: Self-Evolving Latent World Models",
+    "url": "https://arxiv.org/abs/2611.39434",
+    "one_liner_en": "A world model that saves deployment experience as reusable predictors and keeps improving as environments change."
+   },
+   {
+    "kind": "paper",
+    "title": "LeanWAM: Learning Latent World Action Models from Frozen Video Models",
+    "url": "https://arxiv.org/abs/2611.31740",
+    "one_liner_en": "Compresses a frozen video model into a lightweight world model to guide robot actions."
+   }
+  ],
+  "runner_ups": [
+   {
+    "name_zh": "智能体调度框架",
+    "name_en": "Agentic Robot Harnesses",
+    "why": "Harness^2、RoboHarness-RL 及仓库、SenseNova-RoboRSI 多条同时出现"
+   },
+   {
+    "name_zh": "3D 世界模型记忆",
+    "name_en": "Persistent 3D Memory for World Models",
+    "why": "Eidetic、A Mesh to Remember、MemoRenderer、Ref-Renderer 多条攻一致性"
+   }
+  ],
+  "streak": 4
+ }
+}
