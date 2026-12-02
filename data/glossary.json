@@ -1825,5 +1825,47 @@
   "explain": "策略只看脚即将踩的那一小块地形，而不是整张地图",
   "first_seen": "2026-12-01",
   "source": "gh:leggedrobotics/terrain-grounded-imagination"
+ },
+ "in-context rl": {
+  "term": "In-context RL",
+  "zh": "上下文强化学习",
+  "explain": "不重新训练，只把过去的交互记录塞进提示里让模型现学现用",
+  "first_seen": "2026-12-02",
+  "source": "arxiv:2612.01153"
+ },
+ "monte carlo return": {
+  "term": "Monte Carlo return",
+  "zh": "蒙特卡洛回报",
+  "explain": "一局玩完后把实际拿到的总奖励当作学习标签",
+  "first_seen": "2026-12-02",
+  "source": "arxiv:2612.01153"
+ },
+ "pretrained regressor": {
+  "term": "Pretrained regressor",
+  "zh": "预训练回归器",
+  "explain": "已在大数据上训练好、能直接预测数值的视觉模型",
+  "first_seen": "2026-12-02",
+  "source": "arxiv:2612.01153"
+ },
+ "rl residual": {
+  "term": "RL Residual",
+  "zh": "残差强化学习",
+  "explain": "在现成动作上只学一点修正量，比从零学更稳。",
+  "first_seen": "2026-12-02",
+  "source": "arxiv:2612.01696"
+ },
+ "monte carlo simulation": {
+  "term": "Monte Carlo Simulation",
+  "zh": "蒙特卡洛仿真",
+  "explain": "加随机误差反复试算，挑成功概率最高的方案。",
+  "first_seen": "2026-12-02",
+  "source": "arxiv:2612.01696"
+ },
+ "episode": {
+  "term": "episode",
+  "zh": "回合/片段",
+  "explain": "一次完整的任务演示，从开始到结束",
+  "first_seen": "2026-12-02",
+  "source": "hf-dataset:lerobot/droid_1.0.1"
  }
 }

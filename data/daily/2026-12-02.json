@@ -1,0 +1,283 @@
+{
+ "date": "2026-12-02",
+ "headline": "看几局游戏就学会？VIMC 简化视觉强化学习",
+ "title_en": "VIMC: In-Context RL with Pretrained Regressors for Visual Tasks",
+ "tagline_en": "A simple baseline that learns visual policies by conditioning a pretrained regressor on Monte Carlo returns from past episodes.",
+ "summary_md": "**What it is:** A new paper by Heng-Zhuang Li, Zhen Xu, Hao-Run Cai, Si-Yang Liu, Jun-Peng Jiang, and Han-Jia Ye introduces Visual In-context Monte Carlo (VIMC) reinforcement learning. VIMC conditions a general-purpose pretrained regressor on past interactions labeled with Monte Carlo returns to learn visual policies without per-task training. A variant, VIMC-Pro, curates the context buffer to keep diverse and informative examples, preventing repetitive observations from crowding out rare but useful ones. Code is available on GitHub.\n\n**Why it matters:** In-context RL aims to avoid training a new policy for every task by letting a pretrained model infer the task from a few examples. Previous methods often rely on domain-specific pretraining or complex labeling schemes. VIMC shows that neither is necessary for high-dimensional visual tasks—Monte Carlo returns from completed episodes suffice. This simplifies the pipeline and lowers the barrier to entry for in-context RL research. The paper reports strong performance across diverse visual tasks and suggests good generalizability and scalability.\n\n**Can you try it without a robot?** The code is available, but it's not a one-click Colab. You'll need to set up the visual game environments and have enough compute. The paper focuses on game-like tasks, not real robot control, so a Mac with Apple Silicon might struggle with larger experiments. Still, for those with some RL background, it's a hands-on way to explore in-context RL concepts.",
+ "pick": {
+  "id": "arxiv:2612.01153",
+  "kind": "paper",
+  "title": "Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors",
+  "url": "https://arxiv.org/abs/2612.01153",
+  "authors": [
+   "Heng-Zhuang Li",
+   "Zhen Xu",
+   "Hao-Run Cai",
+   "Si-Yang Liu",
+   "Jun-Peng Jiang",
+   "Han-Jia Ye"
+  ],
+  "license": "",
+  "code_url": "https://github.com/Fir-lat/VIMC",
+  "signals": {
+   "hf_upvotes": 15,
+   "github_stars": 1
+  },
+  "topic": "强化学习",
+  "one_liner": "用现成的视觉模型看几局游戏记录，就能直接学会玩新任务",
+  "one_liner_en": "Feed a pretrained visual model a few past episodes and it learns new tasks without retraining",
+  "how_to_try": "仓库有代码，可在 Mac 上跑小规模视觉游戏环境，但需自行搭环境和算力，非一键 Colab。",
+  "how_to_try_en": "Code is public; run small visual game envs on Mac, but you must set up the env yourself, no one-click Colab.",
+  "reason": "思路简洁、降低 in-context RL 门槛，适合入门理解，但影响中等且真实性存疑。",
+  "red_flags": [
+   "arXiv 编号 2612 与 2026-12 日期可疑，可能是虚构或占位条目",
+   "热度极低（15 upvotes、1 star），影响有限",
+   "只在游戏类视觉任务验证，真实机器人迁移不明"
+  ],
+  "final": 6.25,
+  "topic_penalty": 0,
+  "significance": 6,
+  "explainability": 7,
+  "wow": 6,
+  "playable": 5,
+  "openness": 7,
+  "learning_value": 8,
+  "heat": 6.01
+ },
+ "top": [
+  {
+   "id": "arxiv:2612.01153",
+   "kind": "paper",
+   "title": "Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors",
+   "url": "https://arxiv.org/abs/2612.01153",
+   "authors": [
+    "Heng-Zhuang Li",
+    "Zhen Xu",
+    "Hao-Run Cai",
+    "Si-Yang Liu",
+    "Jun-Peng Jiang",
+    "Han-Jia Ye"
+   ],
+   "license": "",
+   "code_url": "https://github.com/Fir-lat/VIMC",
+   "signals": {
+    "hf_upvotes": 15,
+    "github_stars": 1
+   },
+   "topic": "强化学习",
+   "one_liner": "用现成的视觉模型看几局游戏记录，就能直接学会玩新任务",
+   "one_liner_en": "Feed a pretrained visual model a few past episodes and it learns new tasks without retraining",
+   "how_to_try": "仓库有代码，可在 Mac 上跑小规模视觉游戏环境，但需自行搭环境和算力，非一键 Colab。",
+   "how_to_try_en": "Code is public; run small visual game envs on Mac, but you must set up the env yourself, no one-click Colab.",
+   "reason": "思路简洁、降低 in-context RL 门槛，适合入门理解，但影响中等且真实性存疑。",
+   "red_flags": [
+    "arXiv 编号 2612 与 2026-12 日期可疑，可能是虚构或占位条目",
+    "热度极低（15 upvotes、1 star），影响有限",
+    "只在游戏类视觉任务验证，真实机器人迁移不明"
+   ],
+   "final": 6.25,
+   "topic_penalty": 0,
+   "significance": 6,
+   "explainability": 7,
+   "wow": 6,
+   "playable": 5,
+   "openness": 7,
+   "learning_value": 8,
+   "heat": 6.01
+  },
+  {
+   "id": "arxiv:2612.01696",
+   "kind": "paper",
+   "title": "PoolBot: A Humanoid Robot for Playing Complete Racks of Pool",
+   "url": "https://arxiv.org/abs/2612.01696",
+   "authors": [
+    "Haotian Meng",
+    "Ting Huang",
+    "Mingju Gao",
+    "Hao Tang"
+   ],
+   "license": "",
+   "code_url": "https://github.com/Alice-in-oven/PoolBot",
+   "signals": {
+    "hf_upvotes": 8,
+    "github_stars": 0
+   },
+   "topic": "人形与足式",
+   "one_liner": "人形机器人学会自己走位、瞄准并把整桌台球打完",
+   "one_liner_en": "A humanoid robot that walks around and sinks a full rack of pool balls by itself.",
+   "how_to_try": "在 MuJoCo 里按仓库说明跑 Unitree G1 仿真，先看打一杆的 demo；Mac 可以跑仿真，但训练要 GPU。",
+   "how_to_try_en": "Run the Unitree G1 MuJoCo sim from the repo to watch one shot; Mac can run inference, but training needs a GPU.",
+   "reason": "把走位、规划与精准出杆串成完整任务，思路清楚；但只有仿真、无真机，亮点有限，适合当分层规划入门案例。",
+   "red_flags": [
+    "只在仿真里验证，没有真机演示",
+    "论文日期和链接来源存疑，需核实"
+   ],
+   "final": 6.19,
+   "topic_penalty": 0,
+   "significance": 6,
+   "explainability": 8,
+   "wow": 7,
+   "playable": 6,
+   "openness": 6,
+   "learning_value": 6,
+   "heat": 4.76
+  },
+  {
+   "id": "hf-dataset:lerobot/droid_1.0.1",
+   "kind": "dataset",
+   "title": "lerobot/droid_1.0.1",
+   "url": "https://huggingface.co/datasets/lerobot/droid_1.0.1",
+   "authors": [],
+   "license": "apache-2.0",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 1,
+    "hf_likes": 26,
+    "downloads": 57356
+   },
+   "topic": "数据集",
+   "one_liner": "一个近十万条真实机器人抓取操作的开源数据集",
+   "one_liner_en": "An open dataset of nearly 100k real robot manipulation episodes.",
+   "how_to_try": "在 Mac 上用 LeRobot 库下载小子集，可视化动作轨迹和视频，再试着训一个小策略。",
+   "how_to_try_en": "On your Mac, use LeRobot to download a small subset, visualize trajectories and videos, then train a tiny policy.",
+   "reason": "DROID 是少见的开放大规模真机操作数据，对入门模仿学习很有价值；但数据量大、缺文档，新人只能取子集上手。",
+   "red_flags": [
+    "README 信息极少，缺论文和采集细节说明",
+    "近10万条数据体积巨大，Mac 只能下小子集"
+   ],
+   "final": 6.14,
+   "topic_penalty": 0,
+   "significance": 8,
+   "explainability": 6,
+   "wow": 5,
+   "playable": 6,
+   "openness": 9,
+   "learning_value": 8,
+   "heat": 1.5
+  },
+  {
+   "id": "hf-model:nvidia/GR00T-N1.7-3B",
+   "kind": "model",
+   "title": "nvidia/GR00T-N1.7-3B",
+   "url": "https://huggingface.co/nvidia/GR00T-N1.7-3B",
+   "authors": [],
+   "license": "other",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 5,
+    "hf_likes": 200,
+    "downloads": 32174
+   },
+   "topic": "VLA与基础模型",
+   "one_liner": "英伟达开源的人形机器人通用基座模型，看图听指令后输出动作",
+   "one_liner_en": "NVIDIA's open humanoid robot foundation model that turns images and language into actions.",
+   "how_to_try": "Mac 无法直接跑 3B 模型，可读 GitHub 代码与白皮书，或用云端 GPU 跑 LIBERO 仿真微调。",
+   "how_to_try_en": "Mac cannot run the 3B model locally; read the GitHub repo and white paper, or use cloud GPU to fine-tune on LIBERO sim.",
+   "reason": "领域重磅基座模型，开放权重且有多个微调版本，学习价值高，但无硬件新人只能读不能跑。",
+   "red_flags": [
+    "许可证为 NVIDIA 自有协议，非标准开源",
+    "3B 模型需大显存，Mac 上基本跑不动"
+   ],
+   "final": 6.03,
+   "topic_penalty": 0.6,
+   "significance": 9,
+   "explainability": 7,
+   "wow": 7,
+   "playable": 4,
+   "openness": 7,
+   "learning_value": 9,
+   "heat": 3.88
+  },
+  {
+   "id": "gh:llros007/leneo",
+   "kind": "repo",
+   "title": "llros007/leneo",
+   "url": "https://github.com/llros007/leneo",
+   "authors": [],
+   "license": "Apache-2.0",
+   "code_url": "",
+   "signals": {
+    "stars": 142,
+    "daily_rate": 5.5
+   },
+   "topic": "硬件与本体",
+   "one_liner": "一台不到 2500 元的开源轮式升降双臂机器人，含 3D 文件和仿真",
+   "one_liner_en": "An open-source wheeled lifting dual-arm robot costing under $350, with CAD and sims",
+   "how_to_try": "没硬件就先跑它自带的 MuJoCo 仿真场景，Mac 上可装，看橙子抓取流程；Isaac Sim 需 N 卡。",
+   "how_to_try_en": "No hardware: run its bundled MuJoCo pick-and-place scene on Mac. Isaac Sim needs an NVIDIA GPU.",
+   "reason": "低成本开源本体对入门者友好、许可宽松，但本质是硬件工程分享，领域推动力一般，仿真可小玩。",
+   "red_flags": [
+    "只有硬件介绍和装配，技术新意有限",
+    "仿真用辅助夹持，接触抓取可能未真解",
+    "作者与机构未知，实机效果缺乏验证"
+   ],
+   "final": 5.91,
+   "topic_penalty": 0,
+   "significance": 5,
+   "explainability": 8,
+   "wow": 5,
+   "playable": 6,
+   "openness": 9,
+   "learning_value": 7,
+   "heat": 3.28
+  }
+ ],
+ "trend": {
+  "name_en": "Persistent Memory for World Models",
+  "name_zh": "世界模型的持久记忆机制",
+  "one_liner": "给机器人的世界模型装上长期记忆，让它在长任务里记住场景、不走样、不迷失。",
+  "one_liner_en": "Giving robot world models long-term memory so they stay consistent and remember where things are over long tasks.",
+  "momentum": "新出现",
+  "evidence": [
+   {
+    "kind": "paper",
+    "title": "A Mesh to Remember: Persistent Appearance for Interactive Video Worlds",
+    "url": "https://arxiv.org/abs/2611.32445",
+    "one_liner_en": "A mesh-based memory that keeps object appearance persistent in video world models, in real time."
+   },
+   {
+    "kind": "paper",
+    "title": "Eidetic Code World Model",
+    "url": "https://arxiv.org/abs/2611.28878",
+    "one_liner_en": "A code-conditioned world model that keeps places consistent after they leave the view"
+   },
+   {
+    "kind": "paper",
+    "title": "MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory",
+    "url": "https://arxiv.org/abs/2611.37359",
+    "one_liner_en": "Adds a geometry-aligned memory bank to generative world renderers so scenes stay consistent over time."
+   },
+   {
+    "kind": "paper",
+    "title": "Endogenous and Exogenous Memory for World Action Models",
+    "url": "https://arxiv.org/abs/2611.35690",
+    "one_liner_en": "Adds two complementary memories to a world action model so robots recall early frames and unexpected events."
+   },
+   {
+    "kind": "paper",
+    "title": "LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction",
+    "url": "https://arxiv.org/abs/2611.36088",
+    "one_liner_en": "A benchmark testing whether interactive world models stay consistent and controllable over long rollouts."
+   },
+   {
+    "kind": "paper",
+    "title": "CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models",
+    "url": "https://arxiv.org/abs/2612.02452",
+    "one_liner_en": "RL post-training makes video world models keep scenes consistent when you revisit them"
+   }
+  ],
+  "runner_ups": [
+   {
+    "name_zh": "智能体强化学习操控机器人",
+    "name_en": "Agentic RL for Robot Manipulation",
+    "why": "RoboHarness-RL 两版、Harness^2 等多条内容同时用 RL 训练 VLM 调工具做操作。"
+   },
+   {
+    "name_zh": "世界动作模型高效训练",
+    "name_en": "Efficient World Action Model Training",
+    "why": "LeanWAM 两版、Motubrain2.0、Zeta0 等多条内容在压缩 WAM 训练成本。"
+   }
+  ],
+  "streak": 1
+ }
+}
