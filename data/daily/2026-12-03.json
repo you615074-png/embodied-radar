@@ -1,0 +1,284 @@
+{
+ "date": "2026-12-03",
+ "headline": "2.6万次真实机器人评测录像开放下载",
+ "title_en": "RoboColosseum 25K: 26,472 Real-World Robot Policy Trials",
+ "tagline_en": "A dataset of real robot policies succeeding and failing in real rooms, scored by human evaluators.",
+ "summary_md": "**What it is.** RoboColosseum-25K is a Hugging Face dataset of 26,472 real-world policy evaluation trials run through the RoboColosseum platform. Robot policies were run in real rooms on four embodiments — Franka Panda (DROID setup), Bimanual YAM, SO-101, and Unitree G1 — recorded on camera, and scored by human evaluators. Both successes and failures are kept, and all faces are blurred. The data is split into an Open track (23,996 trials, where two policies attempt the same evaluator-written prompt and are compared side by side) and a Fine-tune track (2,476 trials, 25 rollouts per task/model).\n\n**Why it matters.** Real-world robot failures are hard to collect and rarely released. Most public robot data is curated successes. Here you get partial progress scores (0–100), A/B preferences, and evaluator notes, across 51–106 scenes per robot. That is exactly the raw material needed to study policy evaluation itself: how noisy human scores are, and what \"better\" means when two policies both fail.\n\n**Can you try it without a robot?** Yes, in a limited way. The data is stored in LeRobot v3.0 format, so on a Mac you can download only the `open-track/so101` folder (2,554 trials, 2 cameras, 30 fps), load it with `LeRobotDataset`, and read the score table from the bundled `episodes.parquet` file. You can't run a policy on a real robot, but you can watch videos, sort by score, and build your own evaluation intuition. The project is on Apache-2.0, and the paper/author list is not listed on the dataset page.",
+ "pick": {
+  "id": "hf-dataset:RoboColosseum/RoboColosseum-25K",
+  "kind": "dataset",
+  "title": "RoboColosseum/RoboColosseum-25K",
+  "url": "https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K",
+  "authors": [],
+  "license": "apache-2.0",
+  "code_url": "",
+  "signals": {
+   "hf_trending": 4,
+   "hf_likes": 4,
+   "downloads": 80
+  },
+  "topic": "数据集",
+  "one_liner": "2.6万次真实机器人执行任务的评测录像与人工打分，含成功和失败",
+  "one_liner_en": "26K real-world robot policy trials with human scores, successes and failures included",
+  "how_to_try": "Mac 上用 huggingface_hub 只下 open-track/so101 小份，用 LeRobot 加载看视频与分数",
+  "how_to_try_en": "On Mac, download only open-track/so101 subset via huggingface_hub and load with LeRobot to view videos and scores",
+  "reason": "真实世界失败数据稀缺且开放，适合无硬件新人学数据加载与策略评测概念，但缺硬件无法亲手跑机器人。",
+  "red_flags": [
+   "作者机构未知",
+   "发布日期和录制日期看起来不合常理",
+   "人工打分主观性强，评测标准难复现"
+  ],
+  "final": 7.18,
+  "topic_penalty": 0,
+  "significance": 8,
+  "explainability": 8,
+  "wow": 6,
+  "playable": 8,
+  "openness": 9,
+  "learning_value": 8,
+  "heat": 3.49
+ },
+ "top": [
+  {
+   "id": "hf-dataset:RoboColosseum/RoboColosseum-25K",
+   "kind": "dataset",
+   "title": "RoboColosseum/RoboColosseum-25K",
+   "url": "https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K",
+   "authors": [],
+   "license": "apache-2.0",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 4,
+    "hf_likes": 4,
+    "downloads": 80
+   },
+   "topic": "数据集",
+   "one_liner": "2.6万次真实机器人执行任务的评测录像与人工打分，含成功和失败",
+   "one_liner_en": "26K real-world robot policy trials with human scores, successes and failures included",
+   "how_to_try": "Mac 上用 huggingface_hub 只下 open-track/so101 小份，用 LeRobot 加载看视频与分数",
+   "how_to_try_en": "On Mac, download only open-track/so101 subset via huggingface_hub and load with LeRobot to view videos and scores",
+   "reason": "真实世界失败数据稀缺且开放，适合无硬件新人学数据加载与策略评测概念，但缺硬件无法亲手跑机器人。",
+   "red_flags": [
+    "作者机构未知",
+    "发布日期和录制日期看起来不合常理",
+    "人工打分主观性强，评测标准难复现"
+   ],
+   "final": 7.18,
+   "topic_penalty": 0,
+   "significance": 8,
+   "explainability": 8,
+   "wow": 6,
+   "playable": 8,
+   "openness": 9,
+   "learning_value": 8,
+   "heat": 3.49
+  },
+  {
+   "id": "arxiv:2612.02557",
+   "kind": "paper",
+   "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2612.02557",
+   "authors": [
+    "Kehan Li",
+    "Kun Xiang",
+    "Zesen Cheng",
+    "Pengchong Qiao",
+    "Minghao Zhu",
+    "Bohan Hou",
+    "Xin Li",
+    "Minghua Zeng"
+   ],
+   "license": "",
+   "code_url": "https://github.com/molinx-ai/Neso",
+   "signals": {
+    "hf_upvotes": 44,
+    "github_stars": 84
+   },
+   "topic": "VLA与基础模型",
+   "one_liner": "仅靠仿真交互和强化学习，就让开源大模型直接输出机械臂动作，成功率从0.2%升到70%",
+   "one_liner_en": "Open 4B/27B LLM agents learn robot arm control purely via simulated RL, lifting success from 0.2% to 70%",
+   "how_to_try": "官方权重可跑Mac推理；想亲手RL训练则需云GPU跑LIBERO仿真，可先看开源代码和demo",
+   "how_to_try_en": "Run the 4B open weights on Mac for inference; real RL training needs cloud GPU on LIBERO sim - start with the repo demos",
+   "reason": "无需专家示范的纯RL训练路线，4B小模型可本地部署，是入门VLA与RL的好材料；但真实迁移仍不稳，权重许可证不明。",
+   "red_flags": [
+    "仅技术报告，未见同行评审",
+    "真实机器人40次仅成功12次，随机性尚高",
+    "未标注许可证，复用存疑"
+   ],
+   "final": 6.75,
+   "topic_penalty": 0.6,
+   "significance": 8,
+   "explainability": 7,
+   "wow": 8,
+   "playable": 6,
+   "openness": 6,
+   "learning_value": 8,
+   "heat": 8.25
+  },
+  {
+   "id": "arxiv:2611.40699",
+   "kind": "paper",
+   "title": "EZCAM: Data, Benchmark, and Policy for Embodied Photography",
+   "url": "https://arxiv.org/abs/2611.40699",
+   "authors": [
+    "Guanzhou Lan",
+    "Xukun Qin",
+    "Pingrui Zhang",
+    "Yuqi Yang",
+    "Zhigang Wang",
+    "Bin Zhao"
+   ],
+   "license": "",
+   "code_url": "https://github.com/SHAILAB-IPEC/EZCAM",
+   "signals": {
+    "hf_upvotes": 33,
+    "github_stars": 35
+   },
+   "topic": "其他",
+   "one_liner": "让AI代理自己移动视角,拍出构图更好看的照片",
+   "one_liner_en": "An AI agent moves its viewpoint in 3D to take better-composed photos.",
+   "how_to_try": "官方有 3DGS 交互 benchmark 但需先配环境;Mac 可试推理,训练/真机需云 GPU",
+   "how_to_try_en": "Official 3DGS benchmark exists but needs setup; Mac can run inference, training/drone needs cloud GPU.",
+   "reason": "选题新颖(具身摄影),人类偏好测试有说服力;但3DGS benchmark门槛不低,新人只能看demo和跑推理",
+   "red_flags": [
+    "无硬件新人难以复现真机/无人机演示",
+    "数据集来源混杂(网络视频)",
+    "论文日期标注为未来,需核实真伪"
+   ],
+   "final": 6.45,
+   "topic_penalty": 0,
+   "significance": 6,
+   "explainability": 8,
+   "wow": 7,
+   "playable": 5,
+   "openness": 5,
+   "learning_value": 7,
+   "heat": 7.64
+  },
+  {
+   "id": "hf-model:LightOriginsHQ/LightNav-0.5",
+   "kind": "model",
+   "title": "LightOriginsHQ/LightNav-0.5",
+   "url": "https://huggingface.co/LightOriginsHQ/LightNav-0.5",
+   "authors": [],
+   "license": "other",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 19,
+    "hf_likes": 20,
+    "downloads": 49
+   },
+   "topic": "导航与自动驾驶",
+   "one_liner": "用仿真批量造场景训练出一个导航模型，能听懂指令找路找物",
+   "one_liner_en": "A navigation model trained on 10k simulated scenes that follows instructions and finds objects.",
+   "how_to_try": "Mac 上装 lightnav 包，用自带视频片段跑离线预测看输出航点；大规模评测需 NVIDIA 显卡",
+   "how_to_try_en": "Install the lightnav pip package on your Mac, run lightnav-predict on a clip to see waypoints; full eval needs an NVIDIA GPU.",
+   "reason": "仿真实景渲染规模翻倍带来明显提升，开源权重与推理码齐全，但需较强算力，无硬件新人只能跑离线小样例。",
+   "red_flags": [
+    "机构与作者信息缺失",
+    "许可证为 other，商用与再分发条件不明",
+    "成功率的对比基线自报，未见第三方复现"
+   ],
+   "final": 6.34,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 7,
+   "wow": 6,
+   "playable": 5,
+   "openness": 6,
+   "learning_value": 7,
+   "heat": 6.49
+  },
+  {
+   "id": "gh:cvg/stereovit",
+   "kind": "repo",
+   "title": "cvg/stereovit",
+   "url": "https://github.com/cvg/stereovit",
+   "authors": [],
+   "license": "NOASSERTION",
+   "code_url": "",
+   "signals": {
+    "stars": 60,
+    "daily_rate": 8.6
+   },
+   "topic": "其他",
+   "one_liner": "用双目相机一次算出准确的三维深度，让机器人抓取更稳。",
+   "one_liner_en": "A stereo camera pair gives accurate metric depth in one pass, helping robot policies generalize.",
+   "how_to_try": "官方 demo 需要 CUDA 显卡；Mac 上只能装 CPU 版跑一两对图，或看 HuggingFace Space 演示。",
+   "how_to_try_en": "Official demo needs a CUDA GPU; on Mac only CPU inference of a pair, or try the HuggingFace Space demo.",
+   "reason": "把双目测距做成鲁棒的单次前向并接入机器人策略，开源权重可玩性好；但需 CUDA，Mac 新人只能浅尝，属扎实工具而非突破。",
+   "red_flags": [
+    "README 要求 CUDA GPU 与 bfloat16，纯 Mac 新人无法跑官方 demo",
+    "论文 arXiv 链接为空（占位符），尚未有可核实的论文",
+    "作者/机构未在条目字段给出，需自行核对"
+   ],
+   "final": 6.07,
+   "topic_penalty": 0,
+   "significance": 6,
+   "explainability": 8,
+   "wow": 6,
+   "playable": 5,
+   "openness": 8,
+   "learning_value": 7,
+   "heat": 3.96
+  }
+ ],
+ "trend": {
+  "name_en": "RL Post-training of VLA/LLM Policies in Simulation",
+  "name_zh": "仿真强化学习后训练VLA策略",
+  "one_liner": "用仿真环境里的强化学习，把大模型/视觉语言模型直接练成能控制机械臂的策略。",
+  "one_liner_en": "Using reinforcement learning in simulation to turn large vision-language models directly into robot arm controllers.",
+  "momentum": "新出现",
+  "evidence": [
+   {
+    "kind": "paper",
+    "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2612.02557",
+    "one_liner_en": "Open 4B/27B LLM agents learn robot arm control purely via simulated RL, lifting success from 0.2% to 70%"
+   },
+   {
+    "kind": "repo",
+    "title": "aim-uofa/RoboHarness-RL",
+    "url": "https://github.com/aim-uofa/RoboHarness-RL",
+    "one_liner_en": "A 9B VLM solves long-horizon robot tasks via tool calls, boosted by multi-turn RL instead of a VLA model"
+   },
+   {
+    "kind": "repo",
+    "title": "molinx-ai/Neso",
+    "url": "https://github.com/molinx-ai/Neso",
+    "one_liner_en": "Using RL to teach LLMs to directly control robot arms for manipulation tasks."
+   },
+   {
+    "kind": "model",
+    "title": "molinx-ai/Neso-4B",
+    "url": "https://huggingface.co/molinx-ai/Neso-4B",
+    "one_liner_en": "A 4B model that turns camera images and instructions into robot arm commands."
+   },
+   {
+    "kind": "paper",
+    "title": "Sharing Corrections across Tasks: A Study of Generalizable Action Editing for Pretrained Robot Policies",
+    "url": "https://arxiv.org/abs/2611.38517",
+    "one_liner_en": "A shared action editor that improves frozen robot policies on unseen tasks without extra training."
+   },
+   {
+    "kind": "paper",
+    "title": "RoMA: VLM as Universal Robot Policy via Environment Scaling",
+    "url": "https://arxiv.org/abs/2611.41797",
+    "one_liner_en": "A VLM writes code to build 5,000 sim environments, then learns robot control inside them with no real robot data."
+   }
+  ],
+  "runner_ups": [
+   {
+    "name_zh": "世界模型的空间持久记忆",
+    "name_en": "Persistent Spatial Memory for World Models",
+    "why": "Eidetic Code World Model、CohereWorld、World Turing Machine、UnboundRun 等多条同时攻关"
+   },
+   {
+    "name_zh": "智能体自动搭建仿真训练场",
+    "name_en": "Agentic Real2Sim2Real Environment Scaling",
+    "why": "Real2Worlds2Real、RoMA、EmbodiVerse 多个工作用智能体批量造仿真环境"
+   }
+  ],
+  "streak": 1
+ }
+}

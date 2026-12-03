@@ -1867,5 +1867,68 @@
   "explain": "一次完整的任务演示，从开始到结束",
   "first_seen": "2026-12-02",
   "source": "hf-dataset:lerobot/droid_1.0.1"
+ },
+ "policy evaluation": {
+  "term": "Policy Evaluation",
+  "zh": "策略评测",
+  "explain": "在真实环境里让机器人反复试，由人来打分判断好不好",
+  "first_seen": "2026-12-03",
+  "source": "hf-dataset:RoboColosseum/RoboColosseum-25K"
+ },
+ "partial success": {
+  "term": "Partial Success",
+  "zh": "部分成功",
+  "explain": "任务没全部做完，按完成进度给 0 到 100 的分数",
+  "first_seen": "2026-12-03",
+  "source": "hf-dataset:RoboColosseum/RoboColosseum-25K"
+ },
+ "6-dof action": {
+  "term": "6-DoF action",
+  "zh": "六自由度动作",
+  "explain": "相机在三维空间里前后左右上下移动并可转向",
+  "first_seen": "2026-12-03",
+  "source": "arxiv:2611.40699"
+ },
+ "3d gaussian splatting": {
+  "term": "3D Gaussian Splatting",
+  "zh": "三维高斯泼溅",
+  "explain": "用一堆彩色椭球快速重建可自由漫游的3D场景",
+  "first_seen": "2026-12-03",
+  "source": "arxiv:2611.40699"
+ },
+ "diffusion transformer policy": {
+  "term": "Diffusion Transformer policy",
+  "zh": "扩散Transformer策略",
+  "explain": "用扩散模型一次生成一整段未来动作的控制器",
+  "first_seen": "2026-12-03",
+  "source": "arxiv:2611.40699"
+ },
+ "action tokenizer": {
+  "term": "Action Tokenizer",
+  "zh": "动作分词器",
+  "explain": "把连续的移动轨迹切成一小段一小段的编号，像文字一样预测",
+  "first_seen": "2026-12-03",
+  "source": "hf-model:LightOriginsHQ/LightNav-0.5"
+ },
+ "stereo depth estimation": {
+  "term": "Stereo Depth Estimation",
+  "zh": "双目深度估计",
+  "explain": "用左右两张图找同一点的错位，错位越大物体越近，从而算出距离。",
+  "first_seen": "2026-12-03",
+  "source": "gh:cvg/stereovit"
+ },
+ "disparity": {
+  "term": "Disparity",
+  "zh": "视差",
+  "explain": "同一个点在左右相机里横向偏移的像素数，是双目测距的核心量。",
+  "first_seen": "2026-12-03",
+  "source": "gh:cvg/stereovit"
+ },
+ "zero-shot generalization": {
+  "term": "Zero-shot Generalization",
+  "zh": "零样本泛化",
+  "explain": "只在合成数据上训练，没见过的真实场景也能直接用。",
+  "first_seen": "2026-12-03",
+  "source": "gh:cvg/stereovit"
  }
 }
