@@ -1,0 +1,277 @@
+{
+ "date": "2026-12-04",
+ "headline": "AI密室逃脱：会说不会做的差距",
+ "title_en": "PuzzleMixEscape: A 3D Escape Room Benchmark for MLLM Agents",
+ "tagline_en": "A 94-level interactive 3D escape-room benchmark showing frontier MLLMs still fail at long-horizon exploration and action.",
+ "summary_md": "**What it is.** PuzzleMixEscape is a new benchmark for multimodal large language model (MLLM) agents, introduced in a paper by Ran Chen, Haodong Wang and Haojian Huang. It places an AI in interactive 3D escape rooms — 94 levels across six capabilities and four difficulty tiers — and asks it to explore, collect clues, reason over them, and act. The difficulty axis crosses how much exploration is needed with how complex the puzzles are.\n\n**Why it matters.** The authors test six frontier MLLMs and report a large \"knowing–doing chasm.\" Models can solve standalone puzzles in isolation, and reach up to 81.8% escape rates when clues are localized. But when complex puzzles require extensive exploration at the same time, the rate drops to 9.1%. Human players escape every level. Trajectory analysis suggests models often find key clues and act purposefully, but fail to notice when a physical action didn't work, and lose track of multi-stage plans. The paper also proposes CoordMem, a memory design that separates memory curation from action selection; selectively surfacing relevant context adds +4.2%, while dumping the full memory gives no gain.\n\n**Can you try it without a robot?** Not easily. The benchmark runs in a 3D simulated environment, not on hardware, so in principle you can run it on a computer — but it requires an interactive 3D simulator (AI2-THOR or Habitat are the likely candidates) plus MLLM inference, which is slow on a Mac without an NVIDIA GPU. The code is not clearly released: the GitHub link has only 5 stars and no license is listed. For now, reading the paper and project page is the realistic option.",
+ "pick": {
+  "id": "arxiv:2612.00725",
+  "kind": "paper",
+  "title": "PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act",
+  "url": "https://arxiv.org/abs/2612.00725",
+  "authors": [
+   "Ran Chen",
+   "Haodong Wang",
+   "Haojian Huang"
+  ],
+  "license": "",
+  "code_url": "https://github.com/r1234chen/PuzzleMixEscape",
+  "signals": {
+   "hf_upvotes": 231,
+   "github_stars": 5
+  },
+  "topic": "VLA与基础模型",
+  "one_liner": "给AI出一个3D密室逃脱考试，测它能探索、推理并行动到哪一步",
+  "one_liner_en": "A 3D escape-room benchmark testing whether AI agents can explore, reason, and act",
+  "how_to_try": "先读论文和项目页；自己动手要用AI2-THOR或Habitat仿真跑MLLM接口，Mac上推理很慢，建议租云GPU",
+  "how_to_try_en": "",
+  "reason": "揭示模型“会说不会做”的差距，教学价值高；但需3D仿真与云GPU，新人只能看不能玩。",
+  "red_flags": [
+   "arXiv编号与2026年12月发布日期可疑，需核实真伪",
+   "GitHub仅5星，代码成熟度未知",
+   "无明确许可证"
+  ],
+  "final": 7.12,
+  "topic_penalty": 0,
+  "significance": 7,
+  "explainability": 8,
+  "wow": 7,
+  "playable": 5,
+  "openness": 5,
+  "learning_value": 8,
+  "heat": 10
+ },
+ "top": [
+  {
+   "id": "arxiv:2612.00725",
+   "kind": "paper",
+   "title": "PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act",
+   "url": "https://arxiv.org/abs/2612.00725",
+   "authors": [
+    "Ran Chen",
+    "Haodong Wang",
+    "Haojian Huang"
+   ],
+   "license": "",
+   "code_url": "https://github.com/r1234chen/PuzzleMixEscape",
+   "signals": {
+    "hf_upvotes": 231,
+    "github_stars": 5
+   },
+   "topic": "VLA与基础模型",
+   "one_liner": "给AI出一个3D密室逃脱考试，测它能探索、推理并行动到哪一步",
+   "one_liner_en": "A 3D escape-room benchmark testing whether AI agents can explore, reason, and act",
+   "how_to_try": "先读论文和项目页；自己动手要用AI2-THOR或Habitat仿真跑MLLM接口，Mac上推理很慢，建议租云GPU",
+   "how_to_try_en": "",
+   "reason": "揭示模型“会说不会做”的差距，教学价值高；但需3D仿真与云GPU，新人只能看不能玩。",
+   "red_flags": [
+    "arXiv编号与2026年12月发布日期可疑，需核实真伪",
+    "GitHub仅5星，代码成熟度未知",
+    "无明确许可证"
+   ],
+   "final": 7.12,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 8,
+   "wow": 7,
+   "playable": 5,
+   "openness": 5,
+   "learning_value": 8,
+   "heat": 10
+  },
+  {
+   "id": "arxiv:2612.03306",
+   "kind": "paper",
+   "title": "Rethinking Active Perception with Passive VLMs",
+   "url": "https://arxiv.org/abs/2612.03306",
+   "authors": [
+    "Sangoh Lee",
+    "Sangwoo Mo",
+    "Wook-Shin Han"
+   ],
+   "license": "",
+   "code_url": "https://github.com/Leesangoh/rethinking-active-perception-code",
+   "signals": {
+    "hf_upvotes": 26,
+    "github_stars": 1
+   },
+   "topic": "VLA与基础模型",
+   "one_liner": "不额外训练，直接让现成视觉语言模型自己决定移哪个相机、动哪个部件去找看不见的答案",
+   "one_liner_en": "Frozen VLMs can choose their own camera moves and actions to uncover hidden evidence, no extra training needed.",
+   "how_to_try": "需自己搭仿真场景并调用27B级开源VLM；Mac 16GB跑不动，只能看项目页视频和prompt设计",
+   "how_to_try_en": "Needs a custom sim plus a 27B VLM; 16GB Mac can't run it. Just watch the project page demos and read the prompting scheme.",
+   "reason": "思路清晰：冻结VLM加提示即可学会主动探索，逼近上帝视角，学习价值高；但模型太大，新人只能看不能玩。",
+   "red_flags": [
+    "27B级模型，16GB Mac无法本地运行",
+    "ESI-Bench为自建基准，无第三方复现",
+    "项目页代码仅个位数star，未见权重与数据细节"
+   ],
+   "final": 6.51,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 8,
+   "wow": 7,
+   "playable": 4,
+   "openness": 5,
+   "learning_value": 8,
+   "heat": 7.14
+  },
+  {
+   "id": "gh:google-deepmind/robotics-antigravity-plugin",
+   "kind": "repo",
+   "title": "google-deepmind/robotics-antigravity-plugin",
+   "url": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+   "authors": [],
+   "license": "Apache-2.0",
+   "code_url": "",
+   "signals": {
+    "stars": 515,
+    "daily_rate": 28.6
+   },
+   "topic": "世界模型与仿真",
+   "one_liner": "用 Gemini 代理写控制代码，在 MuJoCo 仿真里测试机器人任务。",
+   "one_liner_en": "An AI agent plugin that writes robot control code and tests it in MuJoCo simulation.",
+   "how_to_try": "装 Google Antigravity，用仓库里的 MuJoCo 提示词生成仿真任务，无需硬件。",
+   "how_to_try_en": "Install Google Antigravity, then use the bundled MuJoCo prompts to generate and test simulation tasks; no robot needed.",
+   "reason": "把 LLM 写代码与 MuJoCo 仿真闭环结合，无硬件也能玩，适合学仿真与控制入门，但方法新颖度有限。",
+   "red_flags": [
+    "核心是提示词/技能打包，依赖闭源 Antigravity 与 Gemini API",
+    "真实机器人部分需要特定机械臂，新人无法验证"
+   ],
+   "final": 6.28,
+   "topic_penalty": 0.6,
+   "significance": 6,
+   "explainability": 7,
+   "wow": 6,
+   "playable": 8,
+   "openness": 8,
+   "learning_value": 8,
+   "heat": 5.94
+  },
+  {
+   "id": "gh:AI-FanGe/A-MicroRobot-that-can-Rollerskate",
+   "kind": "repo",
+   "title": "AI-FanGe/A-MicroRobot-that-can-Rollerskate",
+   "url": "https://github.com/AI-FanGe/A-MicroRobot-that-can-Rollerskate",
+   "authors": [],
+   "license": "NOASSERTION",
+   "code_url": "",
+   "signals": {
+    "stars": 378,
+    "daily_rate": 42.0
+   },
+   "topic": "人形与足式",
+   "one_liner": "开源3D打印桌面人形机器人，强化学习控制走路滑板",
+   "one_liner_en": "Open-source 3D-printed desktop humanoid trained with RL to walk and skate",
+   "how_to_try": "无硬件只能看视频；训练环境基于MjLab/MuJoCo，Mac可跑仿真训练但需自行搭环境",
+   "how_to_try_en": "No hardware, watch videos; training uses MjLab/MuJoCo, Mac can run sim training but setup is DIY",
+   "reason": "完整开源的人形机器人+RL训练链条有教学价值，但强依赖硬件，无硬件新人只能看视频或跑仿真",
+   "red_flags": [
+    "许可证为NOASSERTION，实际开源条款不明",
+    "硬件BOM含20个舵机和树莓派，无硬件者无法复现",
+    "作者身份与质量未经核实"
+   ],
+   "final": 6.03,
+   "topic_penalty": 0,
+   "significance": 6,
+   "explainability": 8,
+   "wow": 7,
+   "playable": 3,
+   "openness": 6,
+   "learning_value": 7,
+   "heat": 6.59
+  },
+  {
+   "id": "hf-model:nvidia/Alpamayo2-Edge-Robotics",
+   "kind": "model",
+   "title": "nvidia/Alpamayo2-Edge-Robotics",
+   "url": "https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics",
+   "authors": [],
+   "license": "other",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 15,
+    "hf_likes": 15,
+    "downloads": 109
+   },
+   "topic": "导航与自动驾驶",
+   "one_liner": "英伟达开源2.6B视觉语言动作模型，看摄像头画面就能预测导航路径点",
+   "one_liner_en": "NVIDIA's 2.6B vision-language-action model predicts navigation waypoints from camera frames and a goal.",
+   "how_to_try": "官方代码支持在Habitat仿真中复现闭环评测，但2.6B模型需较大显存；Mac 16GB只能读代码、跑小样本推理，实际跑不了",
+   "how_to_try_en": "Code offers Habitat closed-loop eval, but 2.6B weights need big VRAM; a 16GB Mac can only read code and try tiny inference.",
+   "reason": "英伟达官方VLA导航模型，代码Apache开源、有Habitat闭环评测，学习价值高；但权重重、非商用、演示不惊艳，无硬件难真正上手。",
+   "red_flags": [
+    "权重为NVIDIA非商用许可，非宽松开源",
+    "2.6B参数对16GB Mac几乎无法实际推理",
+    "发布日期与摘要时间不一致，需核实"
+   ],
+   "final": 5.97,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 7,
+   "wow": 5,
+   "playable": 4,
+   "openness": 5,
+   "learning_value": 8,
+   "heat": 6.01
+  }
+ ],
+ "trend": {
+  "name_en": "Memory-Augmented World Action Models (WAM)",
+  "name_zh": "带记忆的世界动作模型",
+  "one_liner": "给能预测未来的机器人模型加一个长期记忆，解决长任务里忘记历史的问题。",
+  "one_liner_en": "Adding long-term memory to robot world-action models so they remember past events in long tasks.",
+  "momentum": "升温",
+  "evidence": [
+   {
+    "kind": "paper",
+    "title": "SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding",
+    "url": "https://arxiv.org/abs/2612.05210",
+    "one_liner_en": "A small draft model plus teacher correction makes world-action models generate actions in real time."
+   },
+   {
+    "kind": "paper",
+    "title": "LeanWAM: Lean Imagination for Efficient World Action Model Training",
+    "url": "https://arxiv.org/abs/2612.02077",
+    "one_liner_en": "A leaner training recipe for robot world-action models that cuts compute while improving success."
+   },
+   {
+    "kind": "paper",
+    "title": "MemE-WAM: Memory-Efficient World Action Models with Multiscale Context and Latent Transition Supervision",
+    "url": "https://arxiv.org/abs/2612.03426",
+    "one_liner_en": "A memory-efficient world action model that keeps recent frames sharp and compresses old ones for long-horizon robot manipulation."
+   },
+   {
+    "kind": "model",
+    "title": "roseannelexie/LeanWAM",
+    "url": "https://huggingface.co/roseannelexie/LeanWAM",
+    "one_liner_en": "A training trick that makes robot world-action models faster and lighter to train with no loss in task performance."
+   },
+   {
+    "kind": "model",
+    "title": "GensPI/Motubrain2.0-Base",
+    "url": "https://huggingface.co/GensPI/Motubrain2.0-Base",
+    "one_liner_en": "A 20B world-action model that reads camera views plus text and outputs robot actions."
+   },
+   {
+    "kind": "repo",
+    "title": "chenyizhi123/Zeta0",
+    "url": "https://github.com/chenyizhi123/Zeta0",
+    "one_liner_en": "A world-action model that foresees future frames and body joints to control a humanoid"
+   }
+  ],
+  "runner_ups": [
+   {
+    "name_zh": "面向长程任务的世界模型评测",
+    "name_en": "Long-Horizon World Model Benchmarking",
+    "why": "WBench-Long、WorldOlympiad 2.0、EmbodiVerse 等多条基准同时出现。"
+   },
+   {
+    "name_zh": "视觉语言模型作为机器人策略",
+    "name_en": "VLM-as-Robot-Policy",
+    "why": "RoMA、Neso、DR Tulu 2 等让 VLM 直接产策略或代码。"
+   }
+  ],
+  "streak": 1
+ }
+}

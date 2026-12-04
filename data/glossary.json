@@ -1930,5 +1930,54 @@
   "explain": "只在合成数据上训练，没见过的真实场景也能直接用。",
   "first_seen": "2026-12-03",
   "source": "gh:cvg/stereovit"
+ },
+ "mllm agent": {
+  "term": "MLLM agent",
+  "zh": "多模态智能体",
+  "explain": "能看图、思考并动手操作环境的AI",
+  "first_seen": "2026-12-04",
+  "source": "arxiv:2612.00725"
+ },
+ "long-horizon planning": {
+  "term": "long-horizon planning",
+  "zh": "长程规划",
+  "explain": "把多步任务串起来，中途不忘记目标",
+  "first_seen": "2026-12-04",
+  "source": "arxiv:2612.00725"
+ },
+ "active perception": {
+  "term": "active perception",
+  "zh": "主动感知",
+  "explain": "机器人主动移动视角或动手，去看到当前看不见的东西",
+  "first_seen": "2026-12-04",
+  "source": "arxiv:2612.03306"
+ },
+ "oracle view": {
+  "term": "oracle view",
+  "zh": "上帝视角",
+  "explain": "假设一开始就能看到答案所需画面的理想上限，用来衡量差距",
+  "first_seen": "2026-12-04",
+  "source": "arxiv:2612.03306"
+ },
+ "frozen vlm": {
+  "term": "frozen VLM",
+  "zh": "冻结的视觉语言模型",
+  "explain": "不微调、不改参数，只靠提示词让模型干活",
+  "first_seen": "2026-12-04",
+  "source": "arxiv:2612.03306"
+ },
+ "rl policy": {
+  "term": "RL policy",
+  "zh": "强化学习策略",
+  "explain": "机器人自己反复试错学出来的控制规则",
+  "first_seen": "2026-12-04",
+  "source": "gh:AI-FanGe/A-MicroRobot-that-can-Rollerskate"
+ },
+ "waypoint": {
+  "term": "Waypoint",
+  "zh": "路径点",
+  "explain": "机器人未来要走过的几个坐标点，交给控制器执行",
+  "first_seen": "2026-12-04",
+  "source": "hf-model:nvidia/Alpamayo2-Edge-Robotics"
  }
 }
