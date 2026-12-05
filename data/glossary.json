@@ -1979,5 +1979,54 @@
   "explain": "机器人未来要走过的几个坐标点，交给控制器执行",
   "first_seen": "2026-12-04",
   "source": "hf-model:nvidia/Alpamayo2-Edge-Robotics"
+ },
+ "real-to-sim": {
+  "term": "real-to-sim",
+  "zh": "实到虚迁移",
+  "explain": "把现实场景搬进仿真器里，造出可批量测试的虚拟环境",
+  "first_seen": "2026-12-05",
+  "source": "arxiv:2612.04362"
+ },
+ "spatial memory": {
+  "term": "Spatial Memory",
+  "zh": "空间记忆",
+  "explain": "走过一遍后还记得某地怎么走，多久后还能找回去",
+  "first_seen": "2026-12-05",
+  "source": "arxiv:2612.05396"
+ },
+ "pose drift": {
+  "term": "Pose Drift",
+  "zh": "位姿漂移",
+  "explain": "长时间推算自己的位置时误差越积越大，最后迷路",
+  "first_seen": "2026-12-05",
+  "source": "arxiv:2612.05396"
+ },
+ "policy harness": {
+  "term": "Policy Harness",
+  "zh": "策略外挂框架",
+  "explain": "不改机器人模型本身，在外面套一层代码来编排调用。",
+  "first_seen": "2026-12-05",
+  "source": "gh:google-research/x-as-policies"
+ },
+ "closed-loop": {
+  "term": "Closed-loop",
+  "zh": "闭环",
+  "explain": "做完一步看结果再决定下一步，而不是一次规划到底。",
+  "first_seen": "2026-12-05",
+  "source": "gh:google-research/x-as-policies"
+ },
+ "quantization (w8a8)": {
+  "term": "Quantization (W8A8)",
+  "zh": "量化",
+  "explain": "把模型参数从高精度压成低精度，省内存、跑得快。",
+  "first_seen": "2026-12-05",
+  "source": "gh:Aryan95614/anvil-rt"
+ },
+ "inference runtime": {
+  "term": "Inference Runtime",
+  "zh": "推理运行时",
+  "explain": "专门负责把模型高效跑起来的底层引擎。",
+  "first_seen": "2026-12-05",
+  "source": "gh:Aryan95614/anvil-rt"
  }
 }

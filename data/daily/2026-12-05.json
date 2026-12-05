@@ -1,0 +1,292 @@
+{
+ "date": "2026-12-05",
+ "headline": "143 种机器人同台考物理常识",
+ "title_en": "EmbodiVerse: a 143-embodiment benchmark for physical AI",
+ "tagline_en": "A large simulated benchmark that tests 1,000 tasks across 143 robot bodies, including sensor and actuator faults.",
+ "summary_md": "**What it is.** EmbodiVerse is a benchmark paper (arXiv, authors Chengyang Li, Bai Xu, Chi Su and colleagues) that aims to test \"general physical intelligence\" across many different robot bodies instead of one. It contains 1,000 tasks spread over 143 embodiments, built with a real-to-sim pipeline from real-world scenarios. Beyond ideal conditions, it also injects deployment-style disruptions: missing configuration information, sensor faults, and actuator faults. Per the abstract, strong foundation models show some \"embodiment awareness\" and can identify their own body online, but still struggle to turn that into reliable action, especially in precise contact control and continuous dynamic stabilization.\n\n**Why it matters.** Most physical-AI benchmarks live on a handful of platforms, so a model can look good while only knowing one body. If physical intelligence is supposed to transfer, we need a shared test set that changes the body and the conditions. The fault settings are the interesting part: real robots lose sensors and break actuators, and few benchmarks check what happens then.\n\n**Can you try it without a robot?** The authors say they are open-sourcing EmbodiVerse, so evaluation is meant to run in simulation. But you would bring your own model and environment, and the license is not clearly marked yet. On a 16GB Mac, running the full suite with a large foundation model would be heavy. A realistic first step is to read the project page, look at the task and embodiment list, and watch any demos.",
+ "pick": {
+  "id": "arxiv:2612.04362",
+  "kind": "paper",
+  "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+  "url": "https://arxiv.org/abs/2612.04362",
+  "authors": [
+   "Chengyang Li",
+   "Bai Xu",
+   "Chi Su",
+   "Anqi Li",
+   "Haowen Sun",
+   "Kui Wu",
+   "Li Lin",
+   "Yiming Shi"
+  ],
+  "license": "",
+  "code_url": "https://github.com/MirroS-Lab/EmbodiVerse",
+  "signals": {
+   "hf_upvotes": 215,
+   "github_stars": 106
+  },
+  "topic": "世界模型与仿真",
+  "one_liner": "一个用 143 种机器人、1000 个任务测试通用物理智能的大规模仿真基准",
+  "one_liner_en": "A large simulation benchmark testing general physical AI across 143 robot bodies and 1,000 tasks.",
+  "how_to_try": "开源仿真基准，理论上可在 Mac 上跑评测，但需自行搭仿真环境并跑大模型，16GB 内存跑推理会很吃力，建议先看项目页 demo 和任务列表。",
+  "how_to_try_en": "Open sim benchmark, but needs a full sim stack plus a big VLA model; 16GB Mac will struggle. Start with the project-page demos and task list.",
+  "reason": "方向有价值：跨本体加故障鲁棒性评测是当前空白。但偏基准工程，缺惊艳演示，无硬件新人上手门槛偏高，更适合当作概念教材而非当天动手项目。",
+  "red_flags": [
+   "未标注许可证，开源条款不明",
+   "无硬件时跑完整评测门槛不低，需自带模型与环境",
+   "机器人种类多但任务覆盖深度未知，存在广而不深的风险",
+   "arXiv 编号 2612 与发布日期需核实真实性"
+  ],
+  "final": 6.97,
+  "topic_penalty": 0,
+  "significance": 7,
+  "explainability": 7,
+  "wow": 6,
+  "playable": 5,
+  "openness": 6,
+  "learning_value": 8,
+  "heat": 10
+ },
+ "top": [
+  {
+   "id": "arxiv:2612.04362",
+   "kind": "paper",
+   "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+   "url": "https://arxiv.org/abs/2612.04362",
+   "authors": [
+    "Chengyang Li",
+    "Bai Xu",
+    "Chi Su",
+    "Anqi Li",
+    "Haowen Sun",
+    "Kui Wu",
+    "Li Lin",
+    "Yiming Shi"
+   ],
+   "license": "",
+   "code_url": "https://github.com/MirroS-Lab/EmbodiVerse",
+   "signals": {
+    "hf_upvotes": 215,
+    "github_stars": 106
+   },
+   "topic": "世界模型与仿真",
+   "one_liner": "一个用 143 种机器人、1000 个任务测试通用物理智能的大规模仿真基准",
+   "one_liner_en": "A large simulation benchmark testing general physical AI across 143 robot bodies and 1,000 tasks.",
+   "how_to_try": "开源仿真基准，理论上可在 Mac 上跑评测，但需自行搭仿真环境并跑大模型，16GB 内存跑推理会很吃力，建议先看项目页 demo 和任务列表。",
+   "how_to_try_en": "Open sim benchmark, but needs a full sim stack plus a big VLA model; 16GB Mac will struggle. Start with the project-page demos and task list.",
+   "reason": "方向有价值：跨本体加故障鲁棒性评测是当前空白。但偏基准工程，缺惊艳演示，无硬件新人上手门槛偏高，更适合当作概念教材而非当天动手项目。",
+   "red_flags": [
+    "未标注许可证，开源条款不明",
+    "无硬件时跑完整评测门槛不低，需自带模型与环境",
+    "机器人种类多但任务覆盖深度未知，存在广而不深的风险",
+    "arXiv 编号 2612 与发布日期需核实真实性"
+   ],
+   "final": 6.97,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 7,
+   "wow": 6,
+   "playable": 5,
+   "openness": 6,
+   "learning_value": 8,
+   "heat": 10
+  },
+  {
+   "id": "arxiv:2612.05396",
+   "kind": "paper",
+   "title": "WBench-Long: Benchmarking Interactive World Models from Minute to Hour",
+   "url": "https://arxiv.org/abs/2612.05396",
+   "authors": [
+    "Kaining Ying",
+    "Hengrui Hu",
+    "Siyu Ren",
+    "Fengjiao Chen",
+    "Xuezhi Cao",
+    "Henghui Ding"
+   ],
+   "license": "",
+   "code_url": "https://github.com/meituan-longcat/WBench-Long",
+   "signals": {
+    "hf_upvotes": 32,
+    "github_stars": 2
+   },
+   "topic": "世界模型与仿真",
+   "one_liner": "评估交互式世界模型能否在长达一小时的导航中记住路线",
+   "one_liner_en": "A benchmark testing if interactive world models can navigate and remember places for up to an hour.",
+   "how_to_try": "论文基准本身需大量算力复现；新人可先看项目页的失败演示视频，理解长时空间记忆概念",
+   "how_to_try_en": "Reproducing needs heavy compute. Watch the failure demo videos on the project page to grasp long-horizon spatial memory.",
+   "reason": "直击长时空间记忆这一真实痛点，揭示短基准漏掉的失败模式，学习价值高；但复制需大算力，新人难亲手玩。",
+   "red_flags": [
+    "摘要未说明代码/权重开放程度，只有项目页",
+    "benchmark 类内容偏评估，缺可亲手跑的最小 demo",
+    "arXiv 编号与日期格式存疑，需核实来源真实性"
+   ],
+   "final": 6.65,
+   "topic_penalty": 0,
+   "significance": 8,
+   "explainability": 7,
+   "wow": 6,
+   "playable": 4,
+   "openness": 6,
+   "learning_value": 8,
+   "heat": 7.58
+  },
+  {
+   "id": "gh:google-research/x-as-policies",
+   "kind": "repo",
+   "title": "google-research/x-as-policies",
+   "url": "https://github.com/google-research/x-as-policies",
+   "authors": [],
+   "license": "Apache-2.0",
+   "code_url": "",
+   "signals": {
+    "stars": 65,
+    "daily_rate": 7.0
+   },
+   "topic": "VLA与基础模型",
+   "one_liner": "让大模型写代码指挥现成机器人策略，不重训就把成功率提高42分",
+   "one_liner_en": "A VLM writes code that coordinates frozen robot policies, boosting success by 42 points without retraining.",
+   "how_to_try": "clone 后 pip install -e .，跑内置 CPU mock 套件和 replay.html，看策略代码如何一步步指挥。",
+   "how_to_try_en": "Clone, pip install -e ., run the built-in CPU mock suite and replay.html to watch policy code drive the robot step by step.",
+   "reason": "思路新颖有数据支撑，CPU mock 可体验核心机制，但完整复现门槛高，适合讲概念。",
+   "red_flags": [
+    "470k 次 rollout 的结论大多依赖真实仿真器和 VLM API，个人难复现",
+    "8 个 benchmark 环境依赖重，Mac 上基本只能跑 mock"
+   ],
+   "final": 6.14,
+   "topic_penalty": 0.6,
+   "significance": 8,
+   "explainability": 7,
+   "wow": 7,
+   "playable": 6,
+   "openness": 8,
+   "learning_value": 8,
+   "heat": 3.64
+  },
+  {
+   "id": "gh:Aryan95614/anvil-rt",
+   "kind": "repo",
+   "title": "Aryan95614/anvil-rt",
+   "url": "https://github.com/Aryan95614/anvil-rt",
+   "authors": [],
+   "license": "MIT",
+   "code_url": "",
+   "signals": {
+    "stars": 155,
+    "daily_rate": 38.8
+   },
+   "topic": "VLA与基础模型",
+   "one_liner": "把3.3B的Pi0.5机器人模型压缩到8GB小显卡上跑得飞快",
+   "one_liner_en": "A Rust+CUDA runtime that runs a 3.3B robot VLA model fast in under 5GB on small GPUs",
+   "how_to_try": "仓库有Colab笔记本，但真正推理需要NVIDIA GPU；Mac只能看代码和跑样例张量。",
+   "how_to_try_en": "Colab notebook exists but real inference needs an NVIDIA GPU; on Mac you can only read code and run sample tensors.",
+   "reason": "工程优化扎实、有Colab和权重，但门槛是NVIDIA GPU且数字未独立验证，适合进阶了解VLA部署。",
+   "red_flags": [
+    "作者和机构不明，仓库较新，性能数字（如对比cuBLAS）尚无独立复现",
+    "发布日期2026-12-01为未来日期，信息可信度存疑",
+    "核心卖点是极致工程优化，普通新人难验证"
+   ],
+   "final": 5.83,
+   "topic_penalty": 0.6,
+   "significance": 7,
+   "explainability": 6,
+   "wow": 7,
+   "playable": 5,
+   "openness": 7,
+   "learning_value": 7,
+   "heat": 6.45
+  },
+  {
+   "id": "hf-model:nvidia/Alpamayo2-Super",
+   "kind": "model",
+   "title": "nvidia/Alpamayo2-Super",
+   "url": "https://huggingface.co/nvidia/Alpamayo2-Super",
+   "authors": [],
+   "license": "openmdw-1.1",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 11,
+    "hf_likes": 172,
+    "downloads": 19281
+   },
+   "topic": "导航与自动驾驶",
+   "one_liner": "英伟达开源的34B自动驾驶大模型，看多路摄像头就能预测行车轨迹",
+   "one_liner_en": "NVIDIA's open 34B driving foundation model predicts vehicle trajectories from multi-camera video.",
+   "how_to_try": "34B模型需多卡GPU，Mac跑不动；只能读GitHub代码和论文理解VLA架构",
+   "how_to_try_en": "34B model needs multi-GPU; can't run on a Mac. Only read the GitHub code and paper to understand the VLA design.",
+   "reason": "英伟达大模型分量足、文档详尽，但34B规模对无硬件新人几乎不可上手，作为概念入门尚可。",
+   "red_flags": [
+    "34B参数模型，本地无NVIDIA显卡基本无法推理",
+    "面向自动驾驶而非通用机器人操作",
+    "发布日期与HF页面日期不一致，信息存疑"
+   ],
+   "final": 5.3,
+   "topic_penalty": 0,
+   "significance": 6,
+   "explainability": 7,
+   "wow": 5,
+   "playable": 2,
+   "openness": 6,
+   "learning_value": 7,
+   "heat": 5.38
+  }
+ ],
+ "trend": {
+  "name_en": "Memory-Augmented World Action Models (WAM)",
+  "name_zh": "带记忆的世界动作模型",
+  "one_liner": "给能预测未来的机器人模型装上长期记忆，让它在长任务里不忘记走过的路和做过的事。",
+  "one_liner_en": "Giving future-predicting robot models a long-term memory so they don't forget where they've been or what they've done.",
+  "momentum": "持续热",
+  "evidence": [
+   {
+    "kind": "paper",
+    "title": "WBench-Long: Benchmarking Interactive World Models from Minute to Hour",
+    "url": "https://arxiv.org/abs/2612.05396",
+    "one_liner_en": "A benchmark testing if interactive world models can navigate and remember places for up to an hour."
+   },
+   {
+    "kind": "paper",
+    "title": "MemE-WAM: Memory-Efficient World Action Models with Multiscale Context and Latent Transition Supervision",
+    "url": "https://arxiv.org/abs/2612.03426",
+    "one_liner_en": "A memory-efficient world action model that keeps recent frames sharp and compresses old ones for long-horizon robot manipulation."
+   },
+   {
+    "kind": "paper",
+    "title": "Fast and Adaptive Visual Memory for Video and World Models",
+    "url": "https://arxiv.org/abs/2612.04174",
+    "one_liner_en": "A video codec that compresses past frames so video and world models can remember long histories cheaply"
+   },
+   {
+    "kind": "paper",
+    "title": "World Turing Machine: Learning Read-Write Memory for 3D Worlds",
+    "url": "https://arxiv.org/abs/2612.00140",
+    "one_liner_en": "A learned read-write memory that lets AI remember 3D scenes as it explores"
+   },
+   {
+    "kind": "paper",
+    "title": "Nostos: Towards Place Permanence in Interactive World Generation",
+    "url": "https://arxiv.org/abs/2612.04759",
+    "one_liner_en": "An AI video world model that remembers places you visited, so the scene stays put when you return."
+   },
+   {
+    "kind": "paper",
+    "title": "Synchro: Learning a Unified Video World Model with View-Time Autoregression",
+    "url": "https://arxiv.org/abs/2612.04228",
+    "one_liner_en": "A video world model that generates multiple synchronized camera views with long-term consistency"
+   }
+  ],
+  "runner_ups": [
+   {
+    "name_zh": "VLA 代理框架与策略编排",
+    "name_en": "Policy Harness / Agentic VLA Orchestration",
+    "why": "Agentic Robotics、x-as-policies、Neso 等多条同时出现"
+   },
+   {
+    "name_zh": "编程即策略的仿真技能生成",
+    "name_en": "Code-as-Policy Skill Synthesis",
+    "why": "RESET、Embodied-VGGT、RoboRSI 等从代码生成技能多条支撑"
+   }
+  ],
+  "streak": 2
+ }
+}
