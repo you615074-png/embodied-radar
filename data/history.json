@@ -237,6 +237,13 @@
    "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
    "topic": "世界模型与仿真",
    "final": 6.97
+  },
+  {
+   "date": "2026-12-06",
+   "id": "arxiv:2612.02821",
+   "title": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
+   "topic": "其他",
+   "final": 6.23
   }
  ],
  "top": {
@@ -247,11 +254,8 @@
   "hf-model:nvidia/GR00T-N1.7-3B": "2026-12-02",
   "hf-model:lerobot/pi05_base": "2026-11-30",
   "gh:leggedrobotics/foothold-prediction-model": "2026-11-12",
-  "arxiv:2611.02497": "2026-11-05",
-  "arxiv:2611.05275": "2026-11-05",
   "gh:opentac/opentac": "2026-11-13",
   "gh:tuotuoLyu/ForesightSafety-VLA": "2026-11-15",
-  "hf-model:LightOriginsHQ/LightNav-0": "2026-11-05",
   "arxiv:2611.04870": "2026-11-06",
   "gh:suniique/assembly-nist": "2026-11-15",
   "arxiv:2611.05320": "2026-11-06",
@@ -280,7 +284,7 @@
   "gh:openrobokit/graspkit": "2026-11-23",
   "arxiv:2611.12885": "2026-11-12",
   "arxiv:2611.12324": "2026-11-12",
-  "hf-model:nvidia/Alpamayo2-Edge": "2026-11-20",
+  "hf-model:nvidia/Alpamayo2-Edge": "2026-12-06",
   "gh:CuboiLeo/SuperMimic-Reproduced": "2026-11-12",
   "hf-dataset:zekaiwang/trex_dataset": "2026-11-13",
   "arxiv:2611.12177": "2026-11-13",
@@ -370,7 +374,11 @@
   "arxiv:2612.05396": "2026-12-05",
   "gh:google-research/x-as-policies": "2026-12-05",
   "gh:Aryan95614/anvil-rt": "2026-12-05",
-  "hf-model:nvidia/Alpamayo2-Super": "2026-12-05"
+  "hf-model:nvidia/Alpamayo2-Super": "2026-12-05",
+  "arxiv:2612.02821": "2026-12-06",
+  "arxiv:2612.06312": "2026-12-06",
+  "gh:InSync-robotics/InSync": "2026-12-06",
+  "gh:ZainZh/RESET": "2026-12-06"
  },
  "scores": {
   "gh:DouglasLafortune7668/virtual-card-usdt-world-models-embodied-ai-sim-vcc": {
@@ -621,87 +629,45 @@
    }
   },
   "hf-model:nvidia/Alpamayo2-Edge": {
-   "date": "2026-11-28",
+   "date": "2026-12-06",
    "v": 1,
    "eval": {
-    "topic": "VLA与基础模型",
-    "one_liner": "英伟达开源2B参数自动驾驶VLA模型，能生成行驶轨迹并解释原因",
-    "one_liner_en": "NVIDIA's open 2B VLA model for self-driving that outputs trajectories plus causal explanations.",
+    "topic": "导航与自动驾驶",
+    "one_liner": "英伟达2B参数自动驾驶模型，边推理边输出行驶轨迹和原因解释",
+    "one_liner_en": "NVIDIA's 2B autonomous-driving model that outputs driving trajectories plus plain-language reasoning.",
     "scores": {
      "significance": 7,
      "explainability": 8,
      "wow": 6,
-     "playable": 2,
+     "playable": 3,
      "openness": 7,
-     "learning_value": 7
+     "learning_value": 8
     },
-    "how_to_try": "没有六路摄像头和DRIVE Thor芯片跑不起来，只能在Mac上读代码和架构，看demo视频；想动手先学nuScenes仿真。",
-    "how_to_try_en": "Needs 6 cameras and DRIVE AGX Thor; on a Mac you can only read the code and watch demos. Try nuScenes sims to practice.",
+    "how_to_try": "需6路相机与自车轨迹输入，Mac难跑通；可读GitHub推理代码理解VLA结构",
+    "how_to_try_en": "Needs 6-camera + ego-motion input; hard on a Mac. Read the GitHub inference code to learn the VLA pipeline.",
     "concepts": [
      {
-      "term": "VLA (Vision-Language-Action)",
-      "zh": "视觉语言动作模型",
-      "explain": "看图像、读文字、直接输出动作的模型"
+      "term": "VLA",
+      "zh": "视觉-语言-动作模型",
+      "explain": "看画面听懂指令，直接输出动作的模型"
      },
      {
       "term": "Chain-of-Causation",
       "zh": "因果链推理",
-      "explain": "模型先讲出为什么这么开，再给轨迹"
+      "explain": "先说出为什么这么做，再给出驾驶轨迹"
      },
      {
-      "term": "Diffusion action decoder",
+      "term": "Diffusion Action Decoder",
       "zh": "扩散动作解码器",
-      "explain": "用去噪一步步生成平滑轨迹的方法"
+      "explain": "用去噪方式一步步生成平滑的行驶轨迹"
      }
     ],
     "red_flags": [
-     "感知输入需六路摄像头同步和多帧时序，普通设备无法复现",
-     "部署依赖NVIDIA DRIVE AGX Thor专用车载芯片",
-     "文件称发布日期与HF元数据(2026-08-12)不一致"
+     "输入需要6路相机同步数据，普通用户无法复现演示",
+     "README偏技术规范，缺少可视化结果和评测数字",
+     "发布日期与HF页面日期不一致，信息存疑"
     ],
-    "reason": "大厂开源的驾驶VLA，架构和推理链有学习价值，但硬件门槛极高，新人只能看不能玩。"
-   }
-  },
-  "hf-model:bageldotcom/Bagel-Robotics-1": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "VLA与基础模型",
-    "one_liner": "一个开源的双手机器人操作大模型，能按指令同时控制两条手臂干活。",
-    "one_liner_en": "An open-weight world-action model that controls both arms of a robot from a task instruction and camera views.",
-    "scores": {
-     "significance": 6,
-     "explainability": 7,
-     "wow": 7,
-     "playable": 3,
-     "openness": 6,
-     "learning_value": 6
-    },
-    "how_to_try": "不行：评测流程要求 Linux + CUDA GPU，Mac 上只能看视频和读方法文档。",
-    "how_to_try_en": "Not really: eval needs Linux + CUDA GPU; on a Mac you can only watch the videos and read the method doc.",
-    "concepts": [
-     {
-      "term": "World-Action Model",
-      "zh": "世界-动作模型",
-      "explain": "既预测画面走向又输出动作的策略模型，比纯动作模型多想一步未来。"
-     },
-     {
-      "term": "Bimanual Manipulation",
-      "zh": "双手操作",
-      "explain": "两条机械臂协同完成一件事，比如一起抬板子。"
-     },
-     {
-      "term": "Sim Benchmark",
-      "zh": "仿真基准",
-      "explain": "在虚拟环境里跑一堆标准化任务打分，用来横向比较不同模型。"
-     }
-    ],
-    "red_flags": [
-     "仅有榜单名次，第三方复现不明",
-     "许可证为 other，商用条款需细读",
-     "评测强制 CUDA，无 Mac 路径"
-    ],
-    "reason": "开源权重加双手操作有看点，但能力靠自报榜单，且必须 NVIDIA 环境复现，新人只能看视频学概念。"
+    "reason": "VLA加可解释推理思路清晰，开放权重与代码；但多相机输入门槛高，新人只能读代码不能跑。"
    }
   },
   "hf-model:sensenova/SenseNova-RoboRSI-27B": {
@@ -1028,803 +994,87 @@
     "reason": "idea有野心但缺真机验证和性能数据，渲染引擎可玩、内核难验；对新人更像技术好奇心而非可学的具身进展。"
    }
   },
-  "gh:open-embodied/deephand": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "硬件与本体",
-    "one_liner": "开源触觉灵巧手，成本约2万多元，包含仿真和控制代码",
-    "one_liner_en": "An open-source tactile dexterous hand, about $3K to build, with sim and control code",
-    "scores": {
-     "significance": 7,
-     "explainability": 7,
-     "wow": 7,
-     "playable": 5,
-     "openness": 6,
-     "learning_value": 6
-    },
-    "how_to_try": "没有硬件先跑仓库里的MuJoCo模型；没有明确许可证，先确认授权",
-    "how_to_try_en": "No hardware yet: start with the repo's MuJoCo model. License is missing, so check terms first.",
-    "concepts": [
-     {
-      "term": "direct-drive",
-      "zh": "直驱",
-      "explain": "电机直接连关节，不靠绳索，反推就能动"
-     },
-     {
-      "term": "tactile taxel",
-      "zh": "触觉单元",
-      "explain": "皮肤上的小传感器，能测压力和方向"
-     },
-     {
-      "term": "sim2real",
-      "zh": "仿真到真机",
-      "explain": "先在仿真里练，再放到真手上用"
-     }
-    ],
-    "red_flags": [
-     "没有标注许可证，复刻和商用前需确认授权",
-     "作者和机构都未知，只是标称为复刻版",
-     "$3000 BOM 对新人门槛高，必须有硬件才能完整验证",
-     "摘要提到的 arXiv 编号和 MIDAS 原型无法独立核实"
-    ],
-    "reason": "直驱加触觉有创新，但约2万多元的硬件门槛和缺失的许可证让新人几乎无法上手，更适合作为概念科普。"
-   }
-  },
-  "hf-dataset:ntumars/Contact-4": {
-   "date": "2026-11-28",
+  "hf-dataset:lerobot/svla_so101_pickplace": {
+   "date": "2026-12-06",
    "v": 1,
    "eval": {
     "topic": "数据集",
-    "one_liner": "一个含四个接触密集操作任务的遥操作演示数据集",
-    "one_liner_en": "A teleoperated demonstration dataset for four contact-rich manipulation tasks",
+    "one_liner": "50 段机械臂抓取放置的示范录像数据，用来训练模仿学习模型",
+    "one_liner_en": "50 robot-arm pick-and-place demo episodes for training imitation-learning models",
     "scores": {
      "significance": 5,
      "explainability": 7,
      "wow": 4,
-     "playable": 6,
-     "openness": 8,
-     "learning_value": 7
-    },
-    "how_to_try": "在 Mac 上直接用 pyarrow 读取 parquet 数据，再画曲线并查看图像；也可以用 LeRobot 加载。",
-    "how_to_try_en": "On Mac read the parquet files with pyarrow, plot states and view images, or load via LeRobot.",
-    "concepts": [
-     {
-      "term": "LeRobot dataset format",
-      "zh": "LeRobot 数据集格式",
-      "explain": "一套统一的机器人数据存放规范，包含 parquet 和 meta 文件"
-     },
-     {
-      "term": "Contact-rich manipulation",
-      "zh": "接触密集操作",
-      "explain": "机器人需要与物体持续接触才能完成的任务，例如插孔、擦桌子"
-     },
-     {
-      "term": "Cartesian impedance control",
-      "zh": "笛卡尔阻抗控制",
-      "explain": "让机械臂像弹簧一样顺从外力，碰撞时不会硬顶"
-     }
-    ],
-    "red_flags": [
-     "只有 300 条演示、2.6 小时，规模偏小；下载量 50、2 个赞，说明热度不高",
-     "没有基线策略和评测代码，只有演示数据",
-     "刚度、阻尼参数对应的仿真环境没有开放说明"
-    ],
-    "reason": "数据格式规范、许可宽松，适合学习 VLA 和模仿学习的数据管线；但没有模型、没有演示视频，规模也小，还谈不上重大进展。"
-   }
-  },
-  "arxiv:2611.29969": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "VLA与基础模型",
-    "one_liner": "让AI在3D场景里自己决定查什么、用哪个工具找证据",
-    "one_liner_en": "Training 3D scene agents to decide what evidence to look for and which tool to use",
-    "scores": {
-     "significance": 5,
-     "explainability": 5,
-     "wow": 3,
-     "playable": 4,
-     "openness": 5,
-     "learning_value": 6
-    },
-    "how_to_try": "代码在GitHub上，但需下载3D场景数据集和基座模型，16GB Mac基本跑不动，建议先读README理解流程",
-    "how_to_try_en": "Code is on GitHub, but it needs 3D datasets and a large base model; a 16GB Mac can barely run it. Read the README first to understand the pipeline.",
-    "concepts": [
-     {
-      "term": "GRPO",
-      "zh": "组相对策略优化",
-      "explain": "一种强化学习训练法，让模型从同一提示的多条回答里选更好的"
-     },
-     {
-      "term": "grounding",
-      "zh": "定位/落地",
-      "explain": "把语言里的词和3D场景里具体的物体、位置对应起来"
-     },
-     {
-      "term": "credit assignment",
-      "zh": "信用分配",
-      "explain": "判断一串动作里哪一步对最终答对真正有功劳"
-     }
-    ],
-    "red_flags": [
-     "只有2个star、1个vote，热度极低",
-     "未标注许可证，商用受限",
-     "3D场景问答偏窄，演示效果未知"
-    ],
-    "reason": "方法有想法（证据信用分配+工具覆盖采样），但热度低、无惊艳演示，对无硬件新人门槛偏高。"
-   }
-  },
-  "arxiv:2611.30025": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "其他",
-    "one_liner": "一种能感知时间间隔的新型神经元，可替换Transformer里的普通层",
-    "one_liner_en": "A new neuron that senses time gaps, swapping into standard Transformer layers",
-    "scores": {
-     "significance": 4,
-     "explainability": 4,
-     "wow": 3,
-     "playable": 3,
-     "openness": 4,
-     "learning_value": 4
-    },
-    "how_to_try": "仓库有Triton实现，但需NVIDIA显卡；Mac上只能读论文和源码，别指望跑起来",
-    "how_to_try_en": "Repo uses Triton kernels needing NVIDIA GPU; on a Mac you can only read the paper and code.",
-    "concepts": [
-     {
-      "term": "Continuous-time neural network",
-      "zh": "连续时间网络",
-      "explain": "把每层计算当成随时间变化的物理过程，而非只在离散步骤里算"
-     },
-     {
-      "term": "Neural CDE",
-      "zh": "神经受控微分方程",
-      "explain": "用微分方程处理不规则时间序列的老方法，这条论文的主要对照"
-     },
-     {
-      "term": "Prefix scan",
-      "zh": "前缀扫描",
-      "explain": "一种可并行的累积计算技巧，让长序列能高效一次算完"
-     }
-    ],
-    "red_flags": [
-     "arXiv编号与发布日期不符常规（2611），可信度待核实",
-     "HF点赞1、GitHub仅2星，几乎无人跟进",
-     "评测都在MLP、Transformer等通用网络上，没有真实机器人本体实验",
-     "依赖NVIDIA专用内核，与具身智能落地距离远"
-    ],
-    "reason": "通用时序神经元方法，非具身进展；无硬件新人难上手，热度极低，建议跳过"
-   }
-  },
-  "arxiv:2611.32335": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "导航与自动驾驶",
-    "one_liner": "全景相机加激光雷达做SLAM，边建图边渲染三维场景",
-    "one_liner_en": "A panoramic camera + LiDAR SLAM system that builds maps and renders 3D scenes at once.",
-    "scores": {
-     "significance": 5,
-     "explainability": 5,
-     "wow": 5,
-     "playable": 2,
-     "openness": 4,
-     "learning_value": 5
-    },
-    "how_to_try": "需要全景相机和LiDAR数据，Mac上跑不动；只能看项目页demo和论文里的WHOLE数据集示例。",
-    "how_to_try_en": "Needs panoramic camera + LiDAR data; not runnable on a Mac. Only the project demo and WHOLE dataset samples are viewable.",
-    "concepts": [
-     {
-      "term": "SLAM",
-      "zh": "同步定位与建图",
-      "explain": "机器人一边走一边画地图，同时知道自己在哪里"
-     },
-     {
-      "term": "Gaussian Splatting",
-      "zh": "高斯泼溅",
-      "explain": "用一堆模糊小椭球拼出可实时渲染的三维场景"
-     },
-     {
-      "term": "LiDAR depth prior",
-      "zh": "激光雷达深度先验",
-      "explain": "用激光测出的距离，帮图像估计每个点有多远"
-     }
-    ],
-    "red_flags": [
-     "摘要称PSNR提升5.56-9.10 dB，这一幅度过大，需要核对基线设置",
-     "仓库仅6星，热度极低，代码可用性未验证",
-     "arXiv编号2611与2026-11日期可疑，需确认来源真实性"
-    ],
-    "reason": "全景与激光雷达融合的SLAM工作，属于稳健但小众的改进，需要特定传感器，新人无法上手，适合作为了解SLAM概念的背景材料。"
-   }
-  },
-  "hf-model:Efficient-Large-Model/SANA-Robot-AR-Pretrain": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "VLA与基础模型",
-    "one_liner": "一个会用记忆看视频、预测未来画面并输出动作的机器人基础模型",
-    "one_liner_en": "A robot world-action model that remembers past video and predicts future frames plus 32 actions.",
-    "scores": {
-     "significance": 7,
-     "explainability": 7,
-     "wow": 6,
-     "playable": 3,
+     "playable": 7,
      "openness": 8,
      "learning_value": 8
     },
-    "how_to_try": "4.5B 参数，需 8 卡起微调，Mac 跑不动；只能读代码和论文，或在云 GPU 上按 LIBERO 配方试。",
-    "how_to_try_en": "4.5B model needs multi-GPU fine-tuning; on a Mac just read the code/paper. Cloud GPU for LIBERO recipe.",
-    "concepts": [
-     {
-      "term": "World-Action Model",
-      "zh": "世界动作模型",
-      "explain": "一边预测未来画面、一边输出动作的模型"
-     },
-     {
-      "term": "Action Chunk",
-      "zh": "动作块",
-      "explain": "一次预测连续多步动作，而不是一步步来"
-     },
-     {
-      "term": "Gated DeltaNet",
-      "zh": "门控线性注意力",
-      "explain": "把很长历史压成固定大小记忆，省算力"
-     }
-    ],
-    "red_flags": [
-     "仅预训练权重，未针对任何具体机器人调过",
-     "微调配置起步就要 8 节点×8 卡，新人几乎无法复现",
-     "依赖 Gemma 2B 与 LTX VAE 需另下，链路复杂"
-    ],
-    "reason": "混合记忆的世界动作模型方向不错、权重开源，但 4.5B 与多机微调门槛让无硬件新人难以上手。"
-   }
-  },
-  "arxiv:2611.32786": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "世界模型与仿真",
-    "one_liner": "用简单模拟器当场景代理，检验视频世界模型是否真的听模拟器的话",
-    "one_liner_en": "Uses a simple simulator as a scene proxy to test whether video world models actually follow it",
-    "scores": {
-     "significance": 6,
-     "explainability": 6,
-     "wow": 5,
-     "playable": 4,
-     "openness": 4,
-     "learning_value": 7
-    },
-    "how_to_try": "需要视频生成大模型和渲染管线，16GB Mac 跑不动；可先读论文看冻结物体实验，理解代理检验思路",
-    "how_to_try_en": "Needs video-generation models and a rendering pipeline; too heavy for a 16GB Mac. Read the frozen-object experiment instead.",
-    "concepts": [
-     {
-      "term": "World Model",
-      "zh": "世界模型",
-      "explain": "能预测'做了动作后世界会变成什么样'的模型"
-     },
-     {
-      "term": "Proxy",
-      "zh": "代理场景",
-      "explain": "用模拟器生成的粗略场景，作为视频模型的条件输入"
-     },
-     {
-      "term": "Video Diffusion Model",
-      "zh": "视频扩散模型",
-      "explain": "根据条件逐帧生成逼真视频的生成模型"
-     }
-    ],
-    "red_flags": [
-     "只有论文和项目页，未见开源代码或权重",
-     "实验依赖多个大型视频基座模型，复现门槛高",
-     "arXiv 编号与日期疑似异常，需核实真实性"
-    ],
-    "reason": "提出检验视频世界模型是否真遵循模拟状态的方法，思路有价值，但复现重、热度低、开放度不足。"
-   }
-  },
-  "arxiv:2611.34936": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "操作抓取",
-    "one_liner": "用少量手物接触姿势模板合成灵巧操作策略",
-    "one_liner_en": "Synthesizing dexterous manipulation policies from sparse hand-object pose templates.",
-    "scores": {
-     "significance": 6,
-     "explainability": 5,
-     "wow": 5,
-     "playable": 4,
-     "openness": 2,
-     "learning_value": 6
-    },
-    "how_to_try": "暂无代码和数据，无法复现；可先看论文理解模板重定向+残差RL思路，或用IsaacGym跑入门灵巧手示例",
-    "how_to_try_en": "No code released yet, so you can't reproduce it. Read the paper, then try dexterous-hand demos in IsaacGym on Mac.",
-    "concepts": [
-     {
-      "term": "dexterous manipulation",
-      "zh": "灵巧操作",
-      "explain": "多指手完成抓、转、递等精细动作，比两指夹爪难得多"
-     },
-     {
-      "term": "residual reinforcement learning",
-      "zh": "残差强化学习",
-      "explain": "在一条粗略参考轨迹上让RL只学小幅修正，学得更快更稳"
-     },
-     {
-      "term": "retargeting",
-      "zh": "动作重定向",
-      "explain": "把现成的手-物姿势搬到新物体上，保持接触关系不变"
-     }
-    ],
-    "red_flags": [
-     "无代码、无项目页、无许可证",
-     "仅靠摘要，缺少演示视频和定量结果",
-     "零样本sim-to-real只写'有希望'，未给证据"
-    ],
-    "reason": "思路清晰、模板复用有巧思，但未开源且演示有限，无硬件新人只能读论文。"
-   }
-  },
-  "arxiv:2611.29259": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "强化学习",
-    "one_liner": "用反事实世界模型做强化学习，从已发生的轨迹推算换个动作会怎样。",
-    "one_liner_en": "A counterfactual world model lets RL agents ask what if I had acted differently.",
-    "scores": {
-     "significance": 6,
-     "explainability": 6,
-     "wow": 4,
-     "playable": 6,
-     "openness": 5,
-     "learning_value": 7
-    },
-    "how_to_try": "先读论文和项目页；若代码开源，在 Mac 上跑小型 Gym 离散环境复现 baseline 对比。",
-    "how_to_try_en": "Read the paper and project page first; if code is released, run small Gym tasks on Mac to compare with baselines.",
-    "concepts": [
-     {
-      "term": "Counterfactual World Model",
-      "zh": "反事实世界模型",
-      "explain": "不改随机性，只换动作，预测另一种结果。"
-     },
-     {
-      "term": "Policy Gradient Baseline",
-      "zh": "策略梯度基线",
-      "explain": "减去一个参照值，让好动作和运气分开。"
-     },
-     {
-      "term": "Variance Reduction",
-      "zh": "方差缩减",
-      "explain": "让训练信号更稳，学得更快不抖动。"
-     }
-    ],
-    "red_flags": [
-     "只有摘要，缺代码细节和实验规模，难以判断实际效果",
-     "发布时间和 arXiv 编号偏未来，需核实真实性",
-     "数据集与许可证未标注"
-    ],
-    "reason": "想法有新意、入门价值尚可，但证据薄弱、演示缺位，先观望代码与实验。"
-   }
-  },
-  "arxiv:2611.34925": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "世界模型与仿真",
-    "one_liner": "用真实海洋数据搭建的海洋机器人仿真环境和任务基准",
-    "one_liner_en": "A marine robotics simulator and benchmark grounded in real ocean data.",
-    "scores": {
-     "significance": 6,
-     "explainability": 7,
-     "wow": 5,
-     "playable": 5,
-     "openness": 3,
-     "learning_value": 6
-    },
-    "how_to_try": "没有代码和项目页，暂时没法上手；可以先看论文里的任务梯度和指标设计。",
-    "how_to_try_en": "No code or project page yet, so you can't try it; read the paper's task ladder and metrics for now.",
-    "concepts": [
-     {
-      "term": "Sim-to-Real",
-      "zh": "仿真到现实迁移",
-      "explain": "在仿真里训练的策略放到真机上也能用"
-     },
-     {
-      "term": "Behavior Cloning",
-      "zh": "行为克隆",
-      "explain": "让模型直接模仿人类示范的动作"
-     },
-     {
-      "term": "Benchmark",
-      "zh": "基准测试",
-      "explain": "一套统一任务和指标，用来公平比较不同方法"
-     }
-    ],
-    "red_flags": [
-     "只有论文，没有代码、权重或项目页，无法复现",
-     "海洋场景偏小众，与主流操作、人形方向关联弱"
-    ],
-    "reason": "仿真环境脚踏实地、任务梯度完整，但未开源、场景小众，且新人没有硬件就只能干看，作为今日精选不够划算。"
-   }
-  },
-  "hf-dataset:lerobot/svla_so101_pickplace": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "数据集",
-    "one_liner": "SO-100 机械臂抓取放置的 50 条示范数据，含双视角视频和关节指令",
-    "one_liner_en": "50 demo episodes of a small robot arm picking and placing, with video and joint actions",
-    "scores": {
-     "significance": 5,
-     "explainability": 8,
-     "wow": 4,
-     "playable": 8,
-     "openness": 8,
-     "learning_value": 9
-    },
-    "how_to_try": "装 LeRobot，用 Mac 的 MPS 跑 ACT 或 Diffusion Policy 训练并在仿真里看结果，也可以在 Colab 里直接训练",
-    "how_to_try_en": "Install LeRobot, train ACT or Diffusion Policy on MPS or Colab, and evaluate in simulation; no robot needed.",
+    "how_to_try": "在 Mac 上安装 LeRobot，下载这个数据集，再用可视化回放看过视频后，训练 ACT 小模型即可",
+    "how_to_try_en": "Install LeRobot on your Mac, download this dataset, visualize the episodes, then train a small ACT policy on it.",
     "concepts": [
      {
       "term": "Imitation Learning",
       "zh": "模仿学习",
-      "explain": "让机器人照抄人类示范的动作，而不是靠试错"
+      "explain": "机器人通过看人操作的录像学动作，而不是靠试错"
      },
      {
       "term": "ACT",
-      "zh": "动作分块 Transformer",
-      "explain": "一种把一段动作整块预测的模仿学习模型，常配这个数据集"
+      "zh": "动作分块Transformer",
+      "explain": "LeRobot 常用的策略模型，一次预测一小段连续动作"
      },
      {
-      "term": "Dataset v2.1",
-      "zh": "LeRobot 数据格式",
-      "explain": "HuggingFace 的机器人数据标准，视频加 parquet 记录动作和状态"
+      "term": "Episode",
+      "zh": "回合/示范片段",
+      "explain": "一次完整操作录像，这数据集一共 50 次"
      }
     ],
     "red_flags": [
-     "只有 50 条单任务数据，规模很小",
-     "没有配套论文或模型说明，属于示例级数据",
-     "SO-100 真机数据在 Mac 上无法实机复现"
+     "无对应论文或技术说明，README 基本是空的",
+     "只有 50 条、单一任务，属于入门示例数据而非研究成果"
     ],
-    "reason": "LeRobot 官方入门数据集，格式规范，是学习模仿学习的好教材，但数据量小，本身没有方法创新。"
+    "reason": "标准 LeRobot 入门示范集，很适合 Mac 上练模仿学习，但本身不是新进展，重要性一般"
    }
   },
-  "arxiv:2611.34915": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "导航与自动驾驶",
-    "one_liner": "机器人不应轻信旧记忆，VLM 看不清时应先去别处找",
-    "one_liner_en": "Robots shouldn't trust stale memory; when a VLM misses, explore instead of assuming the object is gone",
-    "scores": {
-     "significance": 5,
-     "explainability": 7,
-     "wow": 4,
-     "playable": 3,
-     "openness": 2,
-     "learning_value": 6
-    },
-    "how_to_try": "没有开源代码，且依赖 Spot 真机，Mac 上无法复现；只能读论文，理解“记忆可用性”这个概念。",
-    "how_to_try_en": "No code, relies on a real Spot robot; not reproducible on a Mac. Read the paper to grasp 'memory actionability' only.",
-    "concepts": [
-     {
-      "term": "VLM (Vision-Language Model)",
-      "zh": "视觉语言模型",
-      "explain": "同时看懂图片和文字、能回答“图里有没有杯子”的模型"
-     },
-     {
-      "term": "false negative",
-      "zh": "漏检",
-      "explain": "东西其实还在，但检测器说没看到"
-     },
-     {
-      "term": "semantic frontier",
-      "zh": "语义前沿",
-      "explain": "地图上已知与未知区域的边界，机器人去那里探索新信息"
-     }
-    ],
-    "red_flags": [
-     "无代码、无项目页",
-     "依赖 Boston Dynamics Spot 真机，无法复现",
-     "只有 3 个决策场景的真机对比，样本量小",
-     "arXiv 编号与日期可疑，需核实真实性"
-    ],
-    "reason": "问题提得实在：记忆失效不等于物体消失。但只有小规模真机实验、无代码，新人只能读不能玩，适合作为概念科普而非精选演示。"
-   }
-  },
-  "arxiv:2611.34932": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "导航与自动驾驶",
-    "one_liner": "用3D高斯泼溅生成海量参考图，靠位置而非外观检索来定位机器人",
-    "one_liner_en": "Uses 3D Gaussian Splatting to render reference views and retrieves them by pose instead of appearance for robot localization.",
-    "scores": {
-     "significance": 6,
-     "explainability": 7,
-     "wow": 5,
-     "playable": 5,
-     "openness": 2,
-     "learning_value": 7
-    },
-    "how_to_try": "无代码。可先在 Mac 上用 nerfstudio/gsplat 渲染一个 3DGS 场景，再读论文理解姿态检索；完整流程需 Jetson 或云 GPU。",
-    "how_to_try_en": "No code yet. On Mac, render a 3DGS scene with nerfstudio/gsplat to grasp the idea; full pipeline needs a Jetson or cloud GPU.",
-    "concepts": [
-     {
-      "term": "3D Gaussian Splatting",
-      "zh": "3D高斯泼溅",
-      "explain": "用一堆模糊小点重建三维场景，渲染快且逼真"
-     },
-     {
-      "term": "Visual Localization",
-      "zh": "视觉定位",
-      "explain": "靠摄像头画面反推机器人在地图里的位置和朝向"
-     },
-     {
-      "term": "Pose-based Retrieval",
-      "zh": "基于位姿的检索",
-      "explain": "按位置远近挑参考图，而非按长得像不像"
-     }
-    ],
-    "red_flags": [
-     "无代码或项目页，许可证未标注",
-     "需要离线渲染整片可导航空间，计算开销不明",
-     "依赖先验位姿，先验失效时优势可能消失"
-    ],
-    "reason": "思路清晰、真实场景有效果，但无开源、创新偏渐进，新人难复现。"
-   }
-  },
-  "arxiv:2611.34914": {
-   "date": "2026-11-28",
+  "arxiv:2611.34778": {
+   "date": "2026-12-06",
    "v": 1,
    "eval": {
     "topic": "VLA与基础模型",
-    "one_liner": "冻结VLA不动，用3D轨迹先验在测试时把它引到正确落点",
-    "one_liner_en": "Keeps a VLA frozen and steers it at test time with learned 3D object trajectories",
+    "one_liner": "大规模实验找出VLM与VLA机器人分工的最优组合方式",
+    "one_liner_en": "A large-scale study finds the best way to combine VLM reasoning with VLA robot control.",
     "scores": {
-     "significance": 6,
-     "explainability": 7,
-     "wow": 6,
+     "significance": 7,
+     "explainability": 6,
+     "wow": 5,
      "playable": 4,
-     "openness": 3,
+     "openness": 5,
      "learning_value": 8
     },
-    "how_to_try": "目前没有代码。之后可等代码放出，在Mac上跑LIBERO仿真需先装Robosuite并跑较慢，建议先看demo理解",
-    "how_to_try_en": "No code yet. If released, LIBERO sim may run slowly on Mac; watch the demo first to grasp the idea.",
+    "how_to_try": "需要跑仿真和多个VLA模型，Mac跑不动；只能读论文、看项目页demo，理解harness分工思路",
+    "how_to_try_en": "Needs GPU sims and many VLA checkpoints; on a Mac just read the paper and project demos to learn the harness idea.",
     "concepts": [
      {
       "term": "VLA",
       "zh": "视觉语言动作模型",
-      "explain": "看画面、听指令、直接输出机械臂动作的大模型"
-     },
-     {
-      "term": "Frozen backbone",
-      "zh": "冻结主干网",
-      "explain": "不修改模型原有参数，只在外层加东西引导它"
-     },
-     {
-      "term": "SE(3) trajectory",
-      "zh": "三维位姿轨迹",
-      "explain": "物体在空间中的位置加朝向随时间变化的路线"
-     }
-    ],
-    "red_flags": [
-     "无代码无项目页，承诺将公开",
-     "arXiv编号与发布日期可疑，无法核实真实性",
-     "大幅提升数字需第三方复现验证"
-    ],
-    "reason": "思路清晰：冻结VLA加轨迹先验做分层规划，对入门者理解VLA与测试时引导很有教学价值；但无代码、数字待验证，可玩性差"
-   }
-  },
-  "arxiv:2611.34864": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "VLA与基础模型",
-    "one_liner": "用大模型自动给人类演示分段加速，让机器人学得更快",
-    "one_liner_en": "Uses an LLM to auto-speed-up human demo segments so robot policies learn faster.",
-    "scores": {
-     "significance": 5,
-     "explainability": 7,
-     "wow": 4,
-     "playable": 3,
-     "openness": 2,
-     "learning_value": 6
-    },
-    "how_to_try": "没有代码和权重，无法上手。只能读论文理解思路；有云 GPU 的话可参考 LIBERO 基准自己复现思路",
-    "how_to_try_en": "No code or weights released, so not runnable. Read the paper for the idea; with cloud GPU, reimplement on LIBERO.",
-    "concepts": [
-     {
-      "term": "VLA policy",
-      "zh": "视觉语言动作策略",
-      "explain": "看图听指令直接输出机器人动作的大模型"
-     },
-     {
-      "term": "demonstration retiming",
-      "zh": "演示重定时",
-      "explain": "把人类示范录像变速，去除多余慢动作"
-     },
-     {
-      "term": "behavior cloning",
-      "zh": "行为克隆",
-      "explain": "让机器人模仿人演示的动作来学习"
-     }
-    ],
-    "red_flags": [
-     "无开源代码、模型权重或项目页",
-     "仅摘要无视频演示，可信度待验证",
-     "arXiv 编号与日期可疑，需核实真实性"
-    ],
-    "reason": "思路清晰、切中 VLA 训练效率痛点，但无代码且缺少演示，新人难以亲手验证。"
-   }
-  },
-  "arxiv:2611.34745": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "VLA与基础模型",
-    "one_liner": "测一测用场景图给机器人当记忆，问答能答对多少",
-    "one_liner_en": "Tests how much a scene-graph memory actually helps embodied question answering",
-    "scores": {
-     "significance": 4,
-     "explainability": 7,
-     "wow": 3,
-     "playable": 2,
-     "openness": 2,
-     "learning_value": 7
-    },
-    "how_to_try": "没有开源代码，无法直接复现；只能在 Mac 上阅读论文，理解“answerability”这个概念怎么定义",
-    "how_to_try_en": "No code released; only read the paper on your Mac to grasp the 'answerability' metric idea.",
-    "concepts": [
-     {
-      "term": "Embodied QA",
-      "zh": "具身问答",
-      "explain": "机器人在场景里边走边看，再回答关于环境的问题"
-     },
-     {
-      "term": "Scene Graph",
-      "zh": "场景图",
-      "explain": "把物体和它们之间的关系画成一张图，充当机器人的记忆"
-     },
-     {
-      "term": "Answerability",
-      "zh": "可答率",
-      "explain": "只看记忆图、不问问题先验时能答对的比例"
-     }
-    ],
-    "red_flags": [
-     "没有代码或项目页，无法复现",
-     "结论自认是 exploratory，样本小",
-     "显示视觉场景图记忆并非稳定有益，领域贡献偏诊断性"
-    ],
-    "reason": "问题意识好，提醒别只看准确率；但属小规模诊断性研究，无开源，无硬件新人基本只能读不能玩。"
-   }
-  },
-  "arxiv:2611.34778": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "VLA与基础模型",
-    "one_liner": "研究如何给VLM智能体与VLA控制器搭配合适的VLA代理框架，让机器人任务成功率提升42.8个百分点",
-    "one_liner_en": "A large study on how to wire VLM reasoning agents with VLA controllers, boosting success by up to 42.8 points.",
-    "scores": {
-     "significance": 7,
-     "explainability": 6,
-     "wow": 4,
-     "playable": 2,
-     "openness": 2,
-     "learning_value": 7
-    },
-    "how_to_try": "暂时做不到：无代码、无开源模型，且需大量仿真 rollout 和 API 或 GPU 费用，只能读论文理解 harness 概念。",
-    "how_to_try_en": "Not feasible yet: no code or weights, needs heavy sim rollouts and API/GPU budget. Only readable.",
-    "concepts": [
-     {
-      "term": "VLA",
-      "zh": "视觉-语言-动作模型",
-      "explain": "看画面、听指令，直接输出机器人动作的模型"
+      "explain": "看画面听指令直接输出机器人动作的模型"
      },
      {
       "term": "Policy Harness",
       "zh": "策略框架",
-      "explain": "把会思考的大模型和会动手的控制器接起来的那层调度代码"
+      "explain": "把慢思考的VLM和快执行的VLA串起来的外壳"
      },
      {
       "term": "Rollout",
-      "zh": "轨迹采样",
-      "explain": "在仿真里让机器人试跑一次完整任务，看能不能成功"
+      "zh": "仿真试跑",
+      "explain": "在仿真里完整跑一次任务来统计成功率"
      }
     ],
     "red_flags": [
-     "无代码、无项目页、许可证未标注，结论难以复现",
-     "实验依赖数十万次仿真评估，新人无法验证"
+     "无许可证信息",
+     "评测依赖大量API与GPU，新人无法复现",
+     "arXiv编号存疑，需核实真实性"
     ],
-    "reason": "问题真实且研究扎实，讲清 VLM 与 VLA 分工很入门友好，但完全闭源、无法上手，也无亮眼演示。"
-   }
-  },
-  "arxiv:2611.34862": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "数据集",
-    "one_liner": "新基准测VLM从单张图找物体的3D位置，结果普遍很差",
-    "one_liner_en": "A new benchmark testing whether VLMs can localize objects in 3D from a single image; most fail badly.",
-    "scores": {
-     "significance": 6,
-     "explainability": 7,
-     "wow": 6,
-     "playable": 4,
-     "openness": 3,
-     "learning_value": 7
-    },
-    "how_to_try": "目前无代码无数据，只能读论文；等发布后可在 Mac 上用小 VLM 跑 2D 接地推理试玩。",
-    "how_to_try_en": "No code or data yet; only the paper. Later, run a small VLM 2D grounding inference on a Mac.",
-    "concepts": [
-     {
-      "term": "3D object grounding",
-      "zh": "三维物体定位",
-      "explain": "根据一句话描述，在图中找出物体并给出它的三维框位置"
-     },
-     {
-      "term": "metric scale estimation",
-      "zh": "度量尺度估计",
-      "explain": "从单张图猜出物体真实大小和距离，是3D误差的最大来源"
-     },
-     {
-      "term": "6DoF pose",
-      "zh": "六自由度位姿",
-      "explain": "物体在空间中的位置加朝向，共六个参数"
-     }
-    ],
-    "red_flags": [
-     "无代码、无数据、无项目页，开放度低",
-     "作者与数据集均借用现有BOP资源，方法贡献有限"
-    ],
-    "reason": "选题切中VLM空间推理短板，结论有启发；但无开源，新人难以动手，只能当读物。"
-   }
-  },
-  "arxiv:2611.34764": {
-   "date": "2026-11-28",
-   "v": 1,
-   "eval": {
-    "topic": "导航与自动驾驶",
-    "one_liner": "机器人导航时按需多次扫描，用统计检验判断空地够不够，省掉近一半扫描",
-    "one_liner_en": "A robot scans a grid only until it has statistical proof a cell is free, cutting scans by ~45%.",
-    "scores": {
-     "significance": 3,
-     "explainability": 6,
-     "wow": 2,
-     "playable": 1,
-     "openness": 1,
-     "learning_value": 4
-    },
-    "how_to_try": "没有代码，无法上手；只能读论文理解'序贯检验决定何时停止感知'的思路，在自己写的简单网格仿真里复现逻辑。",
-    "how_to_try_en": "No code released. You can only read the paper and re-implement the sequential-likelihood gating idea in a tiny grid simulation yourself.",
-    "concepts": [
-     {
-      "term": "Sequential Probability Ratio Test",
-      "zh": "序贯概率比检验",
-      "explain": "每多看一次数据就更新一次证据，够了就停，不用固定次数"
-     },
-     {
-      "term": "Perception Uncertainty",
-      "zh": "感知不确定性",
-      "explain": "传感器有噪声，机器人不确定某块地能不能走"
-     },
-     {
-      "term": "Anytime-Valid Inference",
-      "zh": "任意时刻有效推断",
-      "explain": "随时可以停下来的统计结论仍然可信，不会因多次看数据而虚高"
-     }
-    ],
-    "red_flags": [
-     "纯网格仿真玩具设定，离真实机器人导航很远",
-     "无代码、无项目页、无许可证标注",
-     "有持续偏差的压力测试下 54 次任务全部失败，鲁棒性存疑",
-     "只是把序贯检验套到已有规划流程上，属小幅改进"
-    ],
-    "reason": "想法清晰但只是网格仿真里的小改进，无开源、无可视化，硬件门槛低却也无从上手，不适合做精选。"
+    "reason": "47万次试跑的系统性工程研究，结论实用且可迁移，但门槛高、惊喜感一般，适合当架构入门读物。"
    }
   },
   "hf-dataset:anvil-robotics/openarm-pick-and-place-ikea-red-block": {
@@ -9103,6 +8353,594 @@
     ],
     "reason": "场景丰富、真值精确，适合学习多目标搜索评测；但仿真平台和 Mac 可玩性还不清楚，需要到项目页确认。"
    }
+  },
+  "hf-dataset:yunju1115/trocar_tele_0831": {
+   "date": "2026-12-06",
+   "v": 1,
+   "eval": {
+    "topic": "数据集",
+    "one_liner": "一个用LeRobot录的宇树H2+Sharpa灵巧手遥操作抓取数据集",
+    "one_liner_en": "A LeRobot teleoperation dataset of a Unitree H2 humanoid with Sharpa hands.",
+    "scores": {
+     "significance": 3,
+     "explainability": 6,
+     "wow": 3,
+     "playable": 6,
+     "openness": 6,
+     "learning_value": 5
+    },
+    "how_to_try": "在Mac上装LeRobot,加载该数据集做可视化回放,再用ACT小模型试训练,不用真机。",
+    "how_to_try_en": "Install LeRobot on your Mac, replay this dataset for visualization, then try a small ACT training run without a robot.",
+    "concepts": [
+     {
+      "term": "teleoperation",
+      "zh": "遥操作",
+      "explain": "人远程操控机器人动作,同时录下数据当训练样本。"
+     },
+     {
+      "term": "LeRobot dataset format",
+      "zh": "LeRobot数据格式",
+      "explain": "HuggingFace统一的机器人数据格式,含状态、动作和视频。"
+     },
+     {
+      "term": "dexterous hand DOF",
+      "zh": "灵巧手自由度",
+      "explain": "每根手指关节可独立活动的数量,决定能抓多精细。"
+     }
+    ],
+    "red_flags": [
+     "只有101条回合、单一任务,无论文无说明,价值有限",
+     "作者与用途不明,热度极低,难判断数据质量"
+    ],
+    "reason": "小型遥操作数据,格式规范可学LeRobot流程,但规模小、无背景说明,不足以当精选。"
+   }
+  },
+  "arxiv:2612.02329": {
+   "date": "2026-12-06",
+   "v": 1,
+   "eval": {
+    "topic": "世界模型与仿真",
+    "one_liner": "先用物理仿真算出物体反应，再生成符合物理的手与物体交互视频。",
+    "one_liner_en": "Simulates physics first, then generates hand-object videos that obey it.",
+    "scores": {
+     "significance": 6,
+     "explainability": 7,
+     "wow": 7,
+     "playable": 3,
+     "openness": 4,
+     "learning_value": 7
+    },
+    "how_to_try": "需要多卡 GPU 跑视频扩散模型，Mac 16GB 跑不动；只能看项目页的对比视频。",
+    "how_to_try_en": "Needs multi-GPU video diffusion; not feasible on a 16GB Mac. Watch the project-page demos instead.",
+    "concepts": [
+     {
+      "term": "Physics-Conditioned Generation",
+      "zh": "物理条件生成",
+      "explain": "让生成模型按质量、摩擦等物理参数产出画面。"
+     },
+     {
+      "term": "Video Diffusion Model",
+      "zh": "视频扩散模型",
+      "explain": "从噪声逐步去噪，一次生成多帧连贯视频。"
+     },
+     {
+      "term": "Sim-to-Real Data",
+      "zh": "仿真到真机的数据",
+      "explain": "在仿真里造数据，用来训练真机上的机器人。"
+     }
+    ],
+    "red_flags": [
+     "arxiv 编号和 2026-12 发布日期可疑，需核实真实性",
+     "无许可证标注，代码是否真开源存疑",
+     "热度极低（1 upvote、0 star）"
+    ],
+    "reason": "思路清晰：先用仿真保证物理正确，再用视频模型出画面。但算力门槛高，新人只能看演示，热度也低。"
+   }
+  },
+  "arxiv:2612.06207": {
+   "date": "2026-12-06",
+   "v": 1,
+   "eval": {
+    "topic": "世界模型与仿真",
+    "one_liner": "让冻结的视频生成模型学会按镜头轨迹合成新视角画面",
+    "one_liner_en": "Teaches a frozen video diffusion model to render new camera views on demand",
+    "scores": {
+     "significance": 5,
+     "explainability": 7,
+     "wow": 6,
+     "playable": 3,
+     "openness": 5,
+     "learning_value": 6
+    },
+    "how_to_try": "项目页可看对比视频；自己复现需数百 GPU 小时训练，Mac 16GB 基本跑不动完整模型，只能读代码和看 demo",
+    "how_to_try_en": "Watch comparison videos on the project page. Full training needs hundreds of GPU hours; a 16GB Mac can't run it, so just read code and demos.",
+    "concepts": [
+     {
+      "term": "Novel View Synthesis",
+      "zh": "新视角合成",
+      "explain": "给定一张或几张照片，生成从没拍过的角度看到的画面"
+     },
+     {
+      "term": "Video Diffusion Model",
+      "zh": "视频扩散模型",
+      "explain": "从噪声一步步去噪生成连贯视频的生成模型"
+     },
+     {
+      "term": "Camera Conditioning",
+      "zh": "相机条件注入",
+      "explain": "把相机位置和朝向告诉模型，让它按指定镜头生成画面"
+     }
+    ],
+    "red_flags": [
+     "纯视觉渲染，不涉及机器人动作或物理交互",
+     "训练成本高，个人无法复现",
+     "arXiv 编号 2612 可疑，需核实真伪"
+    ],
+    "reason": "思路清晰（冻结主干只补相机控制），质量不错，但属视觉渲染类改进，与机器人本体关系弱，新人只能看 demo。"
+   }
+  },
+  "gh:jielirousui/mobile-robot-gripper": {
+   "date": "2026-12-06",
+   "v": 1,
+   "eval": {
+    "topic": "硬件与本体",
+    "one_liner": "一个学生竞赛用的麦克纳姆轮小车加三自由度机械臂抓取原型",
+    "one_liner_en": "A student competition mobile robot with mecanum wheels and a 3-DOF gripper arm.",
+    "scores": {
+     "significance": 3,
+     "explainability": 7,
+     "wow": 4,
+     "playable": 2,
+     "openness": 5,
+     "learning_value": 4
+    },
+    "how_to_try": "没有硬件基本玩不了：只有 SolidWorks 图纸和 Keil/STM32 固件，无仿真，只能看视频和读设计文档",
+    "how_to_try_en": "Barely playable without hardware: only CAD files and STM32 Keil firmware, no simulation. You can just watch the demo.",
+    "concepts": [
+     {
+      "term": "mecanum wheels",
+      "zh": "麦克纳姆轮",
+      "explain": "轮子上斜装小滚轮，靠四轮转速差实现全向平移和旋转"
+     },
+     {
+      "term": "RT-Thread",
+      "zh": "RT-Thread 实时系统",
+      "explain": "跑在单片机上的实时操作系统，用来调度电机和传感器任务"
+     },
+     {
+      "term": "gripper with interchangeable supports",
+      "zh": "可换支撑夹爪",
+      "explain": "同一套夹爪驱动，换不同形状的支撑块去贴合不同物体"
+     }
+    ],
+    "red_flags": [
+     "只是学生竞赛作品，非研究进展，无新方法或数据",
+     "无仿真、无可跑代码，只有 CAD 和 Keil 工程，Mac 上无法构建",
+     "未标注许可证，复用有风险"
+    ],
+    "reason": "典型竞赛机械设计项目，工程完整性尚可但无研究新意，且强依赖硬件，不适合无设备新人上手讲解。"
+   }
+  },
+  "gh:wrong-nebula/bonedry": {
+   "date": "2026-12-06",
+   "v": 1,
+   "eval": {
+    "topic": "其他",
+    "one_liner": "纯 Rust 写的小型骨骼绑定与动画引擎，能用命令行或浏览器跑。",
+    "one_liner_en": "A tiny pure-Rust rigging and animation engine that runs in CLI or the browser.",
+    "scores": {
+     "significance": 3,
+     "explainability": 5,
+     "wow": 4,
+     "playable": 7,
+     "openness": 8,
+     "learning_value": 5
+    },
+    "how_to_try": "下载预编译版或自己编译，用 CLI 跑示例骨架动画；也可以试试网页演示。但这不是机器人仿真。",
+    "how_to_try_en": "Grab the binary or build it, run the CLI demo rigs; a web demo may exist. It is not a robot simulator.",
+    "concepts": [
+     {
+      "term": "Rigging",
+      "zh": "骨骼绑定",
+      "explain": "给模型套上一副骨架，让它能像人一样弯胳膊动腿。"
+     },
+     {
+      "term": "Inverse Kinematics",
+      "zh": "逆运动学",
+      "explain": "只告诉手要摸到哪，算法反推肩膀肘腕该怎么转。"
+     },
+     {
+      "term": "XPBD",
+      "zh": "扩展位置约束动力学",
+      "explain": "一种让布料、绳子在仿真里自然摆动的算法。"
+     }
+    ],
+    "red_flags": [
+     "README 大量堆砌营销词和对比宣称，实际功能范围不清",
+     "同一作者配套仓库间互相引用，像是自成一体的生态宣传",
+     "与具身智能/机器人控制关系很间接，更像动画工具",
+     "基准数据缺乏第三方独立复现"
+    ],
+    "reason": "角色动画工具，不是机器人进展；作为具身智能日更选题偏题，但轻量、MIT、Mac 可跑，适合当骨骼绑定概念入门。"
+   }
+  },
+  "arxiv:2612.06306": {
+   "date": "2026-12-06",
+   "v": 1,
+   "eval": {
+    "topic": "操作抓取",
+    "one_liner": "用神经距离场为多种灵巧手学习物体感知的抓取姿态先验",
+    "one_liner_en": "A neural distance field that learns object-aware dexterous grasp priors across different robot hands",
+    "scores": {
+     "significance": 6,
+     "explainability": 4,
+     "wow": 5,
+     "playable": 2,
+     "openness": 2,
+     "learning_value": 5
+    },
+    "how_to_try": "没有代码和权重，新人无法上手；只能读论文理解距离场与能量模型概念",
+    "how_to_try_en": "No code or weights released, so you can't try it; just read the paper to grasp distance fields and energy models",
+    "concepts": [
+     {
+      "term": "Neural Distance Field",
+      "zh": "神经距离场",
+      "explain": "用神经网络表示空间中每点到物体表面的距离"
+     },
+     {
+      "term": "Energy-Based Model",
+      "zh": "能量模型",
+      "explain": "用能量高低来描述一个姿态好不好的概率模型"
+     },
+     {
+      "term": "Torus Representation",
+      "zh": "环面表示",
+      "explain": "把关节角度当作圆环上的点来统一建模"
+     }
+    ],
+    "red_flags": [
+     "无代码、无权重、无项目页，复现无门",
+     "摘要术语密集，缺演示难以判断实际效果",
+     "未标注许可证"
+    ],
+    "reason": "思路有新意但纯论文无开源，术语门槛高，无硬件新人几乎无法动手，只适合泛读了解概念。"
+   }
+  },
+  "arxiv:2612.06301": {
+   "date": "2026-12-06",
+   "v": 1,
+   "eval": {
+    "topic": "VLA与基础模型",
+    "one_liner": "教你自己搭一个用大模型指挥机械臂干活的闭环系统",
+    "one_liner_en": "A tutorial on building LLM-driven agentic robot policies with a simulated Push-T example",
+    "scores": {
+     "significance": 7,
+     "explainability": 8,
+     "wow": 5,
+     "playable": 8,
+     "openness": 7,
+     "learning_value": 9
+    },
+    "how_to_try": "打开 agenticpolicies.org 交互网站，在浏览器里跑 Push-T 仿真，按教程改工具和 prompt",
+    "how_to_try_en": "Open agenticpolicies.org, run the in-browser Push-T sim, and tweak the tools and prompt as the tutorial walks you through.",
+    "concepts": [
+     {
+      "term": "Agentic Policy",
+      "zh": "智能体策略",
+      "explain": "不训练模型，靠大模型边看边想边发指令的机器人控制方式"
+     },
+     {
+      "term": "Harness",
+      "zh": "执行外壳",
+      "explain": "设计师写的胶水层：工具接口、prompt 和运行时循环"
+     },
+     {
+      "term": "Grounding",
+      "zh": "物理落地",
+      "explain": "让大模型的常识推理真正对应到现实世界的位置和动作"
+     }
+    ],
+    "red_flags": [
+     "arXiv 编号与发布日期间距可疑，需核实是否真实存在",
+     "仅为教程，无新实验结论，也未见开源代码仓库链接"
+    ],
+    "reason": "教程定位清晰、有交互网站，适合零硬件入门智能体策略，但创新性有限且出处待核实。"
+   }
+  },
+  "arxiv:2612.06308": {
+   "date": "2026-12-06",
+   "v": 1,
+   "eval": {
+    "topic": "VLA与基础模型",
+    "one_liner": "看机器人模型内部信号，提前预测它会不会搞砸任务",
+    "one_liner_en": "Predicting VLA robot failures early by watching the model's internal signals",
+    "scores": {
+     "significance": 5,
+     "explainability": 7,
+     "wow": 4,
+     "playable": 4,
+     "openness": 2,
+     "learning_value": 6
+    },
+    "how_to_try": "无代码无权重，只能读论文；可在 LIBERO 仿真复现思路，但需自行实现特征提取",
+    "how_to_try_en": "No code or weights released; only read the paper. Replicating needs LIBERO sim and self-built feature extraction.",
+    "concepts": [
+     {
+      "term": "VLA (Vision-Language-Action model)",
+      "zh": "视觉语言动作模型",
+      "explain": "看画面、读指令、直接输出机器人动作的大模型"
+     },
+     {
+      "term": "Failure Prediction",
+      "zh": "失败预测",
+      "explain": "在任务还没失败前，提前判断它要搞砸了"
+     },
+     {
+      "term": "Attention Weights",
+      "zh": "注意力权重",
+      "explain": "模型内部给不同信息分配关注程度的数值"
+     }
+    ],
+    "red_flags": [
+     "只有论文，无代码、无权重、无项目页",
+     "arXiv 编号日期存疑，热度信号为空",
+     "内部特征需白盒访问，黑盒部署场景受限"
+    ],
+    "reason": "问题有意思，用模型内部信号做早期失败预测思路清晰，但无开源、demo 弱，新人难上手，只适合作为概念读物。"
+   }
+  },
+  "arxiv:2612.06272": {
+   "date": "2026-12-06",
+   "v": 1,
+   "eval": {
+    "topic": "其他",
+    "one_liner": "用数学建模和优化算法给软体细长机器人设计爬行步态",
+    "one_liner_en": "A math model plus optimization method that designs gaits for soft, slender robots",
+    "scores": {
+     "significance": 3,
+     "explainability": 3,
+     "wow": 3,
+     "playable": 2,
+     "openness": 2,
+     "learning_value": 4
+    },
+    "how_to_try": "做不到。没有代码，也没有仿真环境；自行复现需要实现 Cosserat 杆模型和 CEM。",
+    "how_to_try_en": "Not feasible: no code or simulator released. Replicating the Cosserat rod model and CEM yourself is the only path.",
+    "concepts": [
+     {
+      "term": "Cosserat rod model",
+      "zh": "Cosserat 杆模型",
+      "explain": "一种把细长软体当作可弯曲扭转的杆来建模的数学方法"
+     },
+     {
+      "term": "Cross-Entropy Method",
+      "zh": "交叉熵方法",
+      "explain": "一种采样加筛选的优化算法，反复保留更好的解来逼近最优"
+     },
+     {
+      "term": "Gait synthesis",
+      "zh": "步态合成",
+      "explain": "为机器人设计出一套周期性的动作模式，让它能向前走或转弯"
+     }
+    ],
+    "red_flags": [
+     "没有代码、项目页或视频，抽象里只在自建的四段肌腱杆上演示",
+     "纯理论建模工作，受众狭窄，缺少可感知的演示",
+     "没有开放数据可供验证"
+    ],
+    "reason": "理论性强的小众软体机器人步态优化；无代码无演示，新人既玩不了也难以直观理解，不适合作为精选。"
+   }
+  },
+  "arxiv:2612.06289": {
+   "date": "2026-12-06",
+   "v": 1,
+   "eval": {
+    "topic": "VLA与基础模型",
+    "one_liner": "让机器人多任务训练时不同任务的梯度互不打架，从而练出全能策略",
+    "one_liner_en": "A post-training method that stops conflicting task gradients from clashing so one robot policy can learn many tasks at once.",
+    "scores": {
+     "significance": 7,
+     "explainability": 4,
+     "wow": 5,
+     "playable": 2,
+     "openness": 2,
+     "learning_value": 6
+    },
+    "how_to_try": "暂无代码且需 5B 级 VLA 与真机；新人只能读论文理解「梯度冲突」概念，无法复现。",
+    "how_to_try_en": "No code, needs 5B VLA models and real robots; a Mac beginner can only read the paper to grasp gradient conflict.",
+    "concepts": [
+     {
+      "term": "multi-task policy",
+      "zh": "多任务策略",
+      "explain": "一个模型同时学会做好几件不同的活，而不是每件事单独训一个"
+     },
+     {
+      "term": "gradient conflict",
+      "zh": "梯度冲突",
+      "explain": "几个任务同时训练时，各自想改的方向对着干，导致效果互相拖累"
+     },
+     {
+      "term": "LoRA",
+      "zh": "低秩适配",
+      "explain": "只给大模型加一小块可训练参数，就能低成本地微调它"
+     }
+    ],
+    "red_flags": [
+     "无代码无项目页，无法验证",
+     "摘要术语密集，缺直观演示",
+     "真机实验细节不足",
+     "arXiv 编号与日期可疑，需核实真实性"
+    ],
+    "reason": "思路扎实但纯论文、门槛极高，对无硬件新人几乎不可玩，只适合当多任务学习概念读物。"
+   }
+  },
+  "arxiv:2612.06255": {
+   "date": "2026-12-06",
+   "v": 1,
+   "eval": {
+    "topic": "导航与自动驾驶",
+    "one_liner": "用更稳健的统计方法，让高斯泼溅 SLAM 在纹理缺失的走廊里也不迷路",
+    "one_liner_en": "A more robust statistical fusion that keeps Gaussian-splatting SLAM from losing track in texture-poor corridors.",
+    "scores": {
+     "significance": 5,
+     "explainability": 5,
+     "wow": 4,
+     "playable": 4,
+     "openness": 2,
+     "learning_value": 6
+    },
+    "how_to_try": "没有开源代码，无法直接上手；只能先读论文，了解 Hessian 与退化场景这两个概念，再看 GS-SLAM 类开源项目在 Mac 上看 demo。",
+    "how_to_try_en": "No code released, so you can't run it. Read the paper for the Hessian/degeneracy idea, then watch demos of open GS-SLAM projects on your Mac.",
+    "concepts": [
+     {
+      "term": "Gaussian Splatting SLAM",
+      "zh": "高斯泼溅 SLAM",
+      "explain": "用一堆 3D 高斯点建图，同时估计相机走到哪"
+     },
+     {
+      "term": "Degenerate Scene",
+      "zh": "退化场景",
+      "explain": "白墙、长走廊这种没特征的地方，定位容易跑偏"
+     },
+     {
+      "term": "Hessian / Robust Estimator",
+      "zh": "海森矩阵与稳健估计",
+      "explain": "衡量约束可不可靠，避免被相关性误差骗过头"
+     }
+    ],
+    "red_flags": [
+     "无代码无项目页，许可证未标注",
+     "纯方法改进，实验仅限 TUM 和 OpenLORIS 两个室内数据集",
+     "arXiv 编号 2612 与 2026-12 日期存疑，需核实"
+    ],
+    "reason": "对退化场景跟踪的稳健性有实际改进，但无开源、需 GPU、演示性弱，新人只能读不能玩。"
+   }
+  },
+  "arxiv:2612.06236": {
+   "date": "2026-12-06",
+   "v": 1,
+   "eval": {
+    "topic": "其他",
+    "one_liner": "让机器人在遥操作时预测人的风险偏好，补上网络延迟造成的动作滞后",
+    "one_liner_en": "A robot predicts the operator's risk preference to compensate for teleoperation network delay.",
+    "scores": {
+     "significance": 5,
+     "explainability": 6,
+     "wow": 4,
+     "playable": 3,
+     "openness": 2,
+     "learning_value": 6
+    },
+    "how_to_try": "没有开源代码，也没有 TurtleBot 4，新人基本无法复现，只能读论文了解思路",
+    "how_to_try_en": "No code released and no TurtleBot 4, so a newcomer can only read the paper, not reproduce it.",
+    "concepts": [
+     {
+      "term": "Teleoperation",
+      "zh": "遥操作",
+      "explain": "人远程操控机器人，指令和画面上传下达会有延迟"
+     },
+     {
+      "term": "Cumulative Prospect Theory",
+      "zh": "累积前景理论",
+      "explain": "描述人面对风险时并不理性，偏好收益和损失的方式不对称"
+     },
+     {
+      "term": "Shared Control",
+      "zh": "共享控制",
+      "explain": "机器人和人一起决定动作，机器人按人的习惯帮忙补正"
+     }
+    ],
+    "red_flags": [
+     "无代码、无项目页，许可证未标注",
+     "仅有 14 人小规模用户实验，且只在仿真中验证",
+     "纯宣传嫌疑低，但可复现性很差"
+    ],
+    "reason": "思路有意思，把人因风险偏好引入延迟补偿，但无开源、需特定机器人，新人上手不了，属小众改进。"
+   }
+  },
+  "arxiv:2612.06252": {
+   "date": "2026-12-06",
+   "v": 1,
+   "eval": {
+    "topic": "强化学习",
+    "one_liner": "让写代码的 AI 自动生成训练示范，把机器人模仿学习成功率从 34% 提到 98%",
+    "one_liner_en": "Coding agents auto-generate demonstration data so imitation-learned robot policies jump from 34% to 98% success.",
+    "scores": {
+     "significance": 8,
+     "explainability": 7,
+     "wow": 7,
+     "playable": 4,
+     "openness": 2,
+     "learning_value": 8
+    },
+    "how_to_try": "目前无代码无数据，只能读论文；想复现需在 Mac 上跑 MuJoCo/robosuite 仿真并自建示范生成与训练流程，成本较高",
+    "how_to_try_en": "No code or data released; only read the paper. Replicating needs MuJoCo/robosuite sim plus your own demo-generation and policy-training loop on Mac.",
+    "concepts": [
+     {
+      "term": "Privileged Code",
+      "zh": "特权代码",
+      "explain": "能直接读到物体真实位置和接触状态的“作弊”示范程序，用来生成训练数据"
+     },
+     {
+      "term": "BC-RNN",
+      "zh": "循环行为克隆",
+      "explain": "用循环网络模仿示范动作的简单模仿学习方法"
+     },
+     {
+      "term": "VLA Model",
+      "zh": "视觉语言动作模型",
+      "explain": "看图看指令直接输出机器人动作的大模型，如 SmolVLA"
+     }
+    ],
+    "red_flags": [
+     "无代码、无数据、无项目页，无法复现",
+     "25 个任务全部局限在仿真，真实机器人迁移只提到“zero-shot”未给细节",
+     "标题与“Privileged-Code Success Rates”表述较生涩，需警惕包装成分"
+    ],
+    "reason": "想法新颖：用编码 agent 自动修数据缺陷来缩小师生差距，效果亮眼；但完全不开源、只在仿真验证，新人难上手"
+   }
+  },
+  "arxiv:2612.06199": {
+   "date": "2026-12-06",
+   "v": 1,
+   "eval": {
+    "topic": "操作抓取",
+    "one_liner": "用世界模型的梯度代替强化学习，让机器手学会抓取和操纵物体",
+    "one_liner_en": "Uses world-model gradients instead of RL to train dexterous robot hands to track and manipulate objects.",
+    "scores": {
+     "significance": 7,
+     "explainability": 6,
+     "wow": 6,
+     "playable": 3,
+     "openness": 2,
+     "learning_value": 7
+    },
+    "how_to_try": "没有代码和权重，无法亲自复现；只能读论文，了解世界模型梯度这一核心思路。",
+    "how_to_try_en": "No code or weights released, so you can't run it. Read the paper to grasp the world-model-gradient idea.",
+    "concepts": [
+     {
+      "term": "world model",
+      "zh": "世界模型",
+      "explain": "学会预测‘我动一下，世界会变成什么样’的神经网络"
+     },
+     {
+      "term": "contact wrench",
+      "zh": "接触力旋量",
+      "explain": "手和物体接触时传递的力和力矩，决定物体怎么动"
+     },
+     {
+      "term": "PPO",
+      "zh": "近端策略优化",
+      "explain": "常用的强化学习算法，靠大量试错慢慢学会动作"
+     }
+    ],
+    "red_flags": [
+     "只有论文，没有代码、权重或项目页",
+     "arXiv 编号和发布日期可疑，需核实真实性",
+     "未标注许可证"
+    ],
+    "reason": "思路有价值：用世界模型梯度绕开强化学习算力开销，也绕开了接触处的梯度爆炸；但完全没开源，新人只能读、不能玩。"
+   }
   }
  },
  "trends": [
@@ -9215,6 +9053,11 @@
    "date": "2026-12-05",
    "name_en": "Memory-Augmented World Action Models (WAM)",
    "name_zh": "带记忆的世界动作模型"
+  },
+  {
+   "date": "2026-12-06",
+   "name_en": "Agentic Post-Training of VLA/VLM Robot Policies",
+   "name_zh": "智能体式VLA后训练"
   }
  ]
 }

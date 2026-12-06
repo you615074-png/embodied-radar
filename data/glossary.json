@@ -2028,5 +2028,61 @@
   "explain": "专门负责把模型高效跑起来的底层引擎。",
   "first_seen": "2026-12-05",
   "source": "gh:Aryan95614/anvil-rt"
+ },
+ "deep research agent": {
+  "term": "Deep Research Agent",
+  "zh": "深度研究智能体",
+  "explain": "会自己多次搜索、读资料、再下结论的AI助手",
+  "first_seen": "2026-12-06",
+  "source": "arxiv:2612.02821"
+ },
+ "sim-to-real gap": {
+  "term": "Sim-to-Real Gap",
+  "zh": "仿真到现实的差距",
+  "explain": "模拟环境里练出的能力搬到真实环境会掉多少",
+  "first_seen": "2026-12-06",
+  "source": "arxiv:2612.02821"
+ },
+ "video diffusion": {
+  "term": "Video Diffusion",
+  "zh": "视频扩散",
+  "explain": "从噪声逐步去噪生成视频画面的方法",
+  "first_seen": "2026-12-06",
+  "source": "arxiv:2612.06312"
+ },
+ "latent space": {
+  "term": "Latent Space",
+  "zh": "潜空间",
+  "explain": "把画面压成小向量再处理，省算力",
+  "first_seen": "2026-12-06",
+  "source": "arxiv:2612.06312"
+ },
+ "system 1 / system 2": {
+  "term": "System 1 / System 2",
+  "zh": "快慢双系统",
+  "explain": "慢的VLM负责规划，快的策略负责执行动作，像大脑和手。",
+  "first_seen": "2026-12-06",
+  "source": "gh:InSync-robotics/InSync"
+ },
+ "world-state verifier": {
+  "term": "World-State Verifier",
+  "zh": "世界状态校验器",
+  "explain": "执行前后对比物体和夹爪状态，判断指令是否合理，只在训练用。",
+  "first_seen": "2026-12-06",
+  "source": "gh:InSync-robotics/InSync"
+ },
+ "sim-to-real transfer": {
+  "term": "Sim-to-Real Transfer",
+  "zh": "仿真到真机迁移",
+  "explain": "在仿真里练好的技能直接放到真机上用",
+  "first_seen": "2026-12-06",
+  "source": "gh:ZainZh/RESET"
+ },
+ "task graph": {
+  "term": "Task Graph",
+  "zh": "任务图",
+  "explain": "把任务拆成有先后顺序的小步骤节点，便于逐节点查错",
+  "first_seen": "2026-12-06",
+  "source": "gh:ZainZh/RESET"
  }
 }

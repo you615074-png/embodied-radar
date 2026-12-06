@@ -1,0 +1,252 @@
+{
+ "date": "2026-12-06",
+ "headline": "模拟搜索环境训练研究智能体，但和机器人无关",
+ "title_en": "DR Tulu 2: Training Deep Research Agents in Simulated Search Environments",
+ "tagline_en": "A framework that builds local search environments to train deep research agents, cutting rollout wait 233x.",
+ "summary_md": "**What it is:** DR Tulu 2 is a paper (arXiv:2612.02821) from Zijian Chen, Gonçalo Faria, Jingming Zhuo, Rulin Shao, Shashank Gupta, Dongfu Jiang, Luke Zettlemoyer, and Pang Wei Koh. It introduces DR-Anything, a framework that co-designs research tasks and simulated search environments so a deep research agent can be trained with long-horizon reinforcement learning — without hitting live web search APIs on every step.\n\n**Why it matters:** Long rollouts with live search are slow and expensive, and the paper reports that local retrieval cuts search wait time per rollout by 233x. The authors say they saw no sim-to-real gap across general web, finance, and science domains: agents trained in simulation matched those trained with live search. Their model, DR-Tulu2-4B, is reported to set a new state of the art among open deep research agents on 9 of 10 benchmarks, per the abstract.\n\n**Can you try it without a robot?** This one is not a robotics project at all — it’s text retrieval and RL for research agents. No hardware is needed to follow the idea, but you would need the code and a local document collection to run anything. The abstract does not mention an open-source release, so check the paper before planning to reproduce it.\n\n**Note:** This is outside the usual embodied AI focus of this account; I’m covering it because the simulation-before-reality idea is worth knowing, even if the agent only reads text.",
+ "pick": {
+  "id": "arxiv:2612.02821",
+  "kind": "paper",
+  "title": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
+  "url": "https://arxiv.org/abs/2612.02821",
+  "authors": [
+   "Zijian Chen",
+   "Gonçalo Faria",
+   "Jingming Zhuo",
+   "Rulin Shao",
+   "Shashank Gupta",
+   "Dongfu Jiang",
+   "Luke Zettlemoyer",
+   "Pang Wei Koh"
+  ],
+  "license": "",
+  "code_url": "https://github.com/allenai/dr-tulu2",
+  "signals": {
+   "hf_upvotes": 30,
+   "github_stars": 89
+  },
+  "topic": "其他",
+  "one_liner": "用本地模拟搜索环境训练AI深度研究智能体，省去实时联网检索",
+  "one_liner_en": "Trains AI deep-research agents in a simulated local search environment instead of live web search.",
+  "how_to_try": "不是机器人项目；可在Mac上用本地文档集和开源代码跑文本检索智能体的小实验，无法做机器人仿真。",
+  "how_to_try_en": "Not robotics; on Mac, run the open code with a local doc corpus to play with a text research agent. No robot sim.",
+  "reason": "仿真搜索环境训练研究智能体，方法有新意但属NLP检索方向，与机器人无关，不适合当具身智能精选。",
+  "red_flags": [
+   "与具身智能/机器人无关，是纯文本检索智能体",
+   "arXiv编号与日期可疑，需核实真实性",
+   "与账号'没实验室看机器人进展'的定位不符"
+  ],
+  "final": 6.23,
+  "topic_penalty": 0,
+  "significance": 6,
+  "explainability": 7,
+  "wow": 5,
+  "playable": 6,
+  "openness": 6,
+  "learning_value": 6,
+  "heat": 7.44
+ },
+ "top": [
+  {
+   "id": "arxiv:2612.02821",
+   "kind": "paper",
+   "title": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
+   "url": "https://arxiv.org/abs/2612.02821",
+   "authors": [
+    "Zijian Chen",
+    "Gonçalo Faria",
+    "Jingming Zhuo",
+    "Rulin Shao",
+    "Shashank Gupta",
+    "Dongfu Jiang",
+    "Luke Zettlemoyer",
+    "Pang Wei Koh"
+   ],
+   "license": "",
+   "code_url": "https://github.com/allenai/dr-tulu2",
+   "signals": {
+    "hf_upvotes": 30,
+    "github_stars": 89
+   },
+   "topic": "其他",
+   "one_liner": "用本地模拟搜索环境训练AI深度研究智能体，省去实时联网检索",
+   "one_liner_en": "Trains AI deep-research agents in a simulated local search environment instead of live web search.",
+   "how_to_try": "不是机器人项目；可在Mac上用本地文档集和开源代码跑文本检索智能体的小实验，无法做机器人仿真。",
+   "how_to_try_en": "Not robotics; on Mac, run the open code with a local doc corpus to play with a text research agent. No robot sim.",
+   "reason": "仿真搜索环境训练研究智能体，方法有新意但属NLP检索方向，与机器人无关，不适合当具身智能精选。",
+   "red_flags": [
+    "与具身智能/机器人无关，是纯文本检索智能体",
+    "arXiv编号与日期可疑，需核实真实性",
+    "与账号'没实验室看机器人进展'的定位不符"
+   ],
+   "final": 6.23,
+   "topic_penalty": 0,
+   "significance": 6,
+   "explainability": 7,
+   "wow": 5,
+   "playable": 6,
+   "openness": 6,
+   "learning_value": 6,
+   "heat": 7.44
+  },
+  {
+   "id": "hf-model:nvidia/Alpamayo2-Edge",
+   "kind": "model",
+   "title": "nvidia/Alpamayo2-Edge",
+   "url": "https://huggingface.co/nvidia/Alpamayo2-Edge",
+   "authors": [],
+   "license": "openmdw-1.1",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 14,
+    "hf_likes": 136,
+    "downloads": 8718
+   },
+   "topic": "导航与自动驾驶",
+   "one_liner": "英伟达2B参数自动驾驶模型，边推理边输出行驶轨迹和原因解释",
+   "one_liner_en": "NVIDIA's 2B autonomous-driving model that outputs driving trajectories plus plain-language reasoning.",
+   "how_to_try": "需6路相机与自车轨迹输入，Mac难跑通；可读GitHub推理代码理解VLA结构",
+   "how_to_try_en": "Needs 6-camera + ego-motion input; hard on a Mac. Read the GitHub inference code to learn the VLA pipeline.",
+   "reason": "VLA加可解释推理思路清晰，开放权重与代码；但多相机输入门槛高，新人只能读代码不能跑。",
+   "red_flags": [
+    "输入需要6路相机同步数据，普通用户无法复现演示",
+    "README偏技术规范，缺少可视化结果和评测数字",
+    "发布日期与HF页面日期不一致，信息存疑"
+   ],
+   "final": 6.22,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 8,
+   "wow": 6,
+   "playable": 3,
+   "openness": 7,
+   "learning_value": 8,
+   "heat": 5.87
+  },
+  {
+   "id": "arxiv:2612.06312",
+   "kind": "paper",
+   "title": "Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours",
+   "url": "https://arxiv.org/abs/2612.06312",
+   "authors": [
+    "Jerry Xiong",
+    "Ying Shen",
+    "Ismini Lourentzou"
+   ],
+   "license": "",
+   "code_url": "https://github.com/PLAN-Lab/WDDQ",
+   "signals": {
+    "hf_upvotes": 5,
+    "github_stars": 10
+   },
+   "topic": "世界模型与仿真",
+   "one_liner": "用不到50个GPU小时从零训练出一个能模拟Minecraft世界的视频生成模型",
+   "one_liner_en": "A recipe that trains a Minecraft video world model from scratch in under 50 GPU hours",
+   "how_to_try": "论文页找代码，Mac上可跑推理或小规模微调；完整复现需云GPU",
+   "how_to_try_en": "Check the project page for code; run inference or small fine-tunes on Mac; full repro needs cloud GPU",
+   "reason": "训练成本低是亮点，概念清晰适合入门，但生态冷清、泛化性存疑，需谨慎跟进",
+   "red_flags": [
+    "arXiv编号与日期可疑",
+    "无公开许可证",
+    "热度极低",
+    "只在Minecraft单一环境验证"
+   ],
+   "final": 5.88,
+   "topic_penalty": 0.6,
+   "significance": 7,
+   "explainability": 8,
+   "wow": 7,
+   "playable": 6,
+   "openness": 6,
+   "learning_value": 8,
+   "heat": 3.88
+  },
+  {
+   "id": "gh:InSync-robotics/InSync",
+   "kind": "repo",
+   "title": "InSync-robotics/InSync",
+   "url": "https://github.com/InSync-robotics/InSync",
+   "authors": [],
+   "license": "Apache-2.0",
+   "code_url": "",
+   "signals": {
+    "stars": 47,
+    "daily_rate": 9.0
+   },
+   "topic": "VLA与基础模型",
+   "one_liner": "用强化学习让高层规划VLM记住低层动作真实做了什么，会核对世界状态。",
+   "one_liner_en": "RL trains a VLM planner to track what the low-level policy actually did, verified against world state.",
+   "how_to_try": "仓库是训练代码，需仿真环境+π0.5等大模型推理，纯Mac只能读代码看demo视频；EB-ALFRED仿真或可小规模跑。",
+   "how_to_try_en": "Only training code for sims with π0.5-scale models; Mac users can read code and watch demos, not run it.",
+   "reason": "思路清晰有价值：用校验器纠正规划与执行脱节。但来源可疑、复现门槛高、演示有限，适合作为系统1/2概念入门读物而非上手项目。",
+   "red_flags": [
+    "作者机构和arXiv号疑似伪造/未来日期，可信度存疑",
+    "仓库仅32星，摘要数据与GPT-6等模型对比口径异常",
+    "仅训练代码，无硬件无GPU难以复现"
+   ],
+   "final": 5.7,
+   "topic_penalty": 0.6,
+   "significance": 7,
+   "explainability": 8,
+   "wow": 6,
+   "playable": 5,
+   "openness": 7,
+   "learning_value": 8,
+   "heat": 4.03
+  },
+  {
+   "id": "gh:ZainZh/RESET",
+   "kind": "repo",
+   "title": "ZainZh/RESET",
+   "url": "https://github.com/ZainZh/RESET",
+   "authors": [],
+   "license": "NOASSERTION",
+   "code_url": "",
+   "signals": {
+    "stars": 55,
+    "daily_rate": 5.0
+   },
+   "topic": "VLA与基础模型",
+   "one_liner": "用一次真人演示重建仿真世界，让编程智能体自己练出可跨机器人复用的技能程序",
+   "one_liner_en": "Rebuild a simulated world from one demo, then let coding agents self-improve skill programs that transfer across robots.",
+   "how_to_try": "仓库只放出仿真世界和 32 个冻结程序，可在 Mac 上装仿真环境跑测试布局复现成功率；重建与自改进流程未开源",
+   "how_to_try_en": "Repo only ships sim worlds and 32 frozen programs; run the test layouts in sim on Mac. Rebuild and self-improve pipeline is not released.",
+   "reason": "单演示跨四本体、80% 真机成功率很亮眼，仿真结果可复现；但核心流程未开源，新人只能跑测试不能复现方法。",
+   "red_flags": [
+    "许可证为 NOASSERTION，使用条款不明",
+    "重建与自改进的智能体流程、原始演示和真机代码均未开源，只放出结果",
+    "Unitree G1 真机仅 13/40，跨本体迁移在复杂任务上明显不稳"
+   ],
+   "final": 5.7,
+   "topic_penalty": 0.6,
+   "significance": 8,
+   "explainability": 7,
+   "wow": 8,
+   "playable": 5,
+   "openness": 5,
+   "learning_value": 8,
+   "heat": 3.14
+  }
+ ],
+ "trend": {
+  "name_en": "Agentic Post-Training of VLA/VLM Robot Policies",
+  "name_zh": "智能体式VLA后训练",
+  "one_liner": "让大模型自己调用工具、写代码、自检，再用强化学习把这种能力练成机器人策略。",
+  "one_liner_en": "Training robot policies by letting large models use tools, write code and self-check, then refining with reinforcement learning.",
+  "momentum": "新出现",
+  "evidence": [],
+  "runner_ups": [
+   {
+    "name_zh": "轻量化世界动作模型",
+    "name_en": "Compute-Efficient World Action Models",
+    "why": "SpecWAM、LeanWAM、ABot-World 多条同时压成本提速"
+   },
+   {
+    "name_zh": "代码即策略的机器人智能体",
+    "name_en": "Code-as-Policy Robot Agents",
+    "why": "RESET、RoboRSI、RoboDojo 都在让模型写代码控机器人"
+   }
+  ],
+  "streak": 1
+ }
+}
