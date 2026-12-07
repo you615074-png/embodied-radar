@@ -2084,5 +2084,33 @@
   "explain": "把任务拆成有先后顺序的小步骤节点，便于逐节点查错",
   "first_seen": "2026-12-06",
   "source": "gh:ZainZh/RESET"
+ },
+ "video world model": {
+  "term": "video world model",
+  "zh": "视频世界模型",
+  "explain": "根据操作预测下一帧画面的生成模型，像会做梦的游戏引擎",
+  "first_seen": "2026-12-07",
+  "source": "arxiv:2612.07628"
+ },
+ "long-context consistency": {
+  "term": "long-context consistency",
+  "zh": "长程一致性",
+  "explain": "隔了几小时的选择还能在画面上对得上，不前后矛盾",
+  "first_seen": "2026-12-07",
+  "source": "arxiv:2612.07628"
+ },
+ "closed-loop rollout": {
+  "term": "closed-loop rollout",
+  "zh": "闭环推演",
+  "explain": "模型吃自己生成的画面继续往下演，误差会累积",
+  "first_seen": "2026-12-07",
+  "source": "arxiv:2612.07628"
+ },
+ "rlds": {
+  "term": "RLDS",
+  "zh": "强化学习数据集格式",
+  "explain": "谷歌风格的数据打包格式，一条条 episode 存成标准记录。",
+  "first_seen": "2026-12-07",
+  "source": "hf-dataset:physical-intelligence/libero"
  }
 }

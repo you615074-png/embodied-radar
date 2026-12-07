@@ -1,0 +1,278 @@
+{
+ "date": "2026-12-07",
+ "headline": "视频世界模型记住几小时前的选择",
+ "title_en": "PokéWorld: Training Video World Models for Long RPG Play",
+ "tagline_en": "A three-stage training recipe helps a video world model recall choices made hours earlier in Pokémon Emerald.",
+ "summary_md": "Video world models generate future frames of a game or scene in response to player input, but they often forget what happened long ago. A new paper from Minhyuk Hwang, Joonghyuk Shin, and Jaesik Park studies this problem over hours of play in Pokémon Emerald. They build PokéLogic, a benchmark from annotated gameplay that tests whether the model remembers the partner Pokémon chosen at the start and triggers story events consistent with past actions. Standard training fails on these long-context tasks. The authors propose PokéWorld, a three-stage recipe: pretraining on short clips, stateful training that carries the model's state through whole playthroughs, and paired rollout training that teaches the model to use past facts when continuing from its own frames under two different histories. In closed-loop tests, partner recall improves from 31% to 91%, and the history score from 1% to 86%, compared with standard training of the same backbone. The work is limited to one game and the benchmark is custom-built, so generalization is unknown. Code and weights are not clearly released (the GitHub repo has only 6 stars). You cannot try this on a Mac; it needs cloud GPUs to retrain a video diffusion model. The paper is worth reading for its training ideas and benchmark design.",
+ "pick": {
+  "id": "arxiv:2612.07628",
+  "kind": "paper",
+  "title": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
+  "url": "https://arxiv.org/abs/2612.07628",
+  "authors": [
+   "Minhyuk Hwang",
+   "Joonghyuk Shin",
+   "Jaesik Park"
+  ],
+  "license": "",
+  "code_url": "https://github.com/SNU-VGILab/pokeworld",
+  "signals": {
+   "hf_upvotes": 29,
+   "github_stars": 6
+  },
+  "topic": "世界模型与仿真",
+  "one_liner": "训练视频世界模型记住几小时前的选择，让游戏画面不穿帮",
+  "one_liner_en": "Training a video world model to remember choices from hours earlier so game scenes stay consistent",
+  "how_to_try": "需按论文配方在云 GPU 上重训视频扩散模型；Mac 16GB 只能看项目页演示和 benchmark 分析",
+  "how_to_try_en": "Retraining the video diffusion model needs cloud GPUs; on a 16GB Mac just study the demo and benchmark analyses",
+  "reason": "长程记忆是世界模型真问题，三阶段训练加自建 benchmark 有教学价值，但算力门槛高、开放度一般，新人只能看不能玩。",
+  "red_flags": [
+   "本条日期标注为 2026 年，真实性存疑",
+   "代码仅 6 星，未见权重与数据开放声明",
+   "评测局限于单一游戏，泛化性未知"
+  ],
+  "final": 6.13,
+  "topic_penalty": 0.6,
+  "significance": 7,
+  "explainability": 8,
+  "wow": 7,
+  "playable": 5,
+  "openness": 5,
+  "learning_value": 8,
+  "heat": 7.37
+ },
+ "top": [
+  {
+   "id": "arxiv:2612.07628",
+   "kind": "paper",
+   "title": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
+   "url": "https://arxiv.org/abs/2612.07628",
+   "authors": [
+    "Minhyuk Hwang",
+    "Joonghyuk Shin",
+    "Jaesik Park"
+   ],
+   "license": "",
+   "code_url": "https://github.com/SNU-VGILab/pokeworld",
+   "signals": {
+    "hf_upvotes": 29,
+    "github_stars": 6
+   },
+   "topic": "世界模型与仿真",
+   "one_liner": "训练视频世界模型记住几小时前的选择，让游戏画面不穿帮",
+   "one_liner_en": "Training a video world model to remember choices from hours earlier so game scenes stay consistent",
+   "how_to_try": "需按论文配方在云 GPU 上重训视频扩散模型；Mac 16GB 只能看项目页演示和 benchmark 分析",
+   "how_to_try_en": "Retraining the video diffusion model needs cloud GPUs; on a 16GB Mac just study the demo and benchmark analyses",
+   "reason": "长程记忆是世界模型真问题，三阶段训练加自建 benchmark 有教学价值，但算力门槛高、开放度一般，新人只能看不能玩。",
+   "red_flags": [
+    "本条日期标注为 2026 年，真实性存疑",
+    "代码仅 6 星，未见权重与数据开放声明",
+    "评测局限于单一游戏，泛化性未知"
+   ],
+   "final": 6.13,
+   "topic_penalty": 0.6,
+   "significance": 7,
+   "explainability": 8,
+   "wow": 7,
+   "playable": 5,
+   "openness": 5,
+   "learning_value": 8,
+   "heat": 7.37
+  },
+  {
+   "id": "gh:GTLIDAR/ImitationLab",
+   "kind": "repo",
+   "title": "GTLIDAR/ImitationLab",
+   "url": "https://github.com/GTLIDAR/ImitationLab",
+   "authors": [],
+   "license": "MIT",
+   "code_url": "",
+   "signals": {
+    "stars": 25,
+    "daily_rate": 5.0
+   },
+   "topic": "强化学习",
+   "one_liner": "在Isaac Lab里训练人形机器人全身动作模仿，Mac也能跑。",
+   "one_liner_en": "A codebase for training humanoid whole-body motion tracking, runnable on Macs.",
+   "how_to_try": "Mac上按Steel Metal文档配置环境，用LAFAN1数据训练G1追踪，几分钟出结果。",
+   "how_to_try_en": "On Mac, follow the Steel Metal docs, train G1 tracking on LAFAN1 data; results in minutes.",
+   "reason": "多算法统一基准、Mac可跑是亮点，但热度低且细节存疑，适合学模仿学习入门。",
+   "red_flags": [
+    "日期2026年、M6芯片等描述超出当前常识，真实性待核实",
+    "Stars仅25，热度低",
+    "仓库未含动作数据，需自行下载转换"
+   ],
+   "final": 5.97,
+   "topic_penalty": 0,
+   "significance": 6,
+   "explainability": 6,
+   "wow": 6,
+   "playable": 6,
+   "openness": 8,
+   "learning_value": 8,
+   "heat": 3.14
+  },
+  {
+   "id": "hf-dataset:physical-intelligence/libero",
+   "kind": "dataset",
+   "title": "physical-intelligence/libero",
+   "url": "https://huggingface.co/datasets/physical-intelligence/libero",
+   "authors": [],
+   "license": "cc-by-4.0",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 2,
+    "hf_likes": 99,
+    "downloads": 42787
+   },
+   "topic": "数据集",
+   "one_liner": "把 LIBERO 机器人操作数据转成 LeRobot 格式，方便直接训练。",
+   "one_liner_en": "LIBERO robot manipulation demos repackaged into LeRobot format for easy training.",
+   "how_to_try": "装 LeRobot，下载该数据集，在 Mac CPU 上训练小型 ACT 策略并可视化回放。",
+   "how_to_try_en": "Install LeRobot, download this dataset, train a tiny ACT policy on Mac CPU and replay.",
+   "reason": "开放且易上手的入门数据集，适合练模仿学习，但无新意，作精选需搭配讲解。",
+   "red_flags": [
+    "只是格式转换，没有新方法或新数据",
+    "原论文 2023 年，非新进展"
+   ],
+   "final": 5.91,
+   "topic_penalty": 0,
+   "significance": 6,
+   "explainability": 7,
+   "wow": 3,
+   "playable": 7,
+   "openness": 9,
+   "learning_value": 8,
+   "heat": 2.38
+  },
+  {
+   "id": "hf-dataset:simscale-agentic/simscale-datasets",
+   "kind": "dataset",
+   "title": "simscale-agentic/simscale-datasets",
+   "url": "https://huggingface.co/datasets/simscale-agentic/simscale-datasets",
+   "authors": [],
+   "license": "mit",
+   "code_url": "",
+   "signals": {
+    "hf_trending": 2,
+    "hf_likes": 37,
+    "downloads": 8251
+   },
+   "topic": "数据集",
+   "one_liner": "用智能体自动生成机器人双臂操作仿真数据，帮策略迁移到真实世界",
+   "one_liner_en": "Agentic pipeline auto-scales simulated bimanual manipulation data for sim-to-real policy learning",
+   "how_to_try": "数据是 LeRobot 格式，可在 Mac 上加载读一读、看视频和状态；训练 VLA 需 GPU，跑真机仿真要 Isaac 环境，新人先从浏览数据学格式。",
+   "how_to_try_en": "Data is in LeRobot format: load it on Mac to inspect videos and states. Training policies needs GPU; use cloud or just study the format first.",
+   "reason": "规模大、格式开放、附代码和论文，是学 sim-to-real 和合成数据的好素材；但需 GPU 和仿真环境，新人只能读数据不能亲手训。",
+   "red_flags": [],
+   "final": 5.9,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 6,
+   "wow": 6,
+   "playable": 5,
+   "openness": 9,
+   "learning_value": 7,
+   "heat": 2.38
+  },
+  {
+   "id": "arxiv:2611.40739",
+   "kind": "paper",
+   "title": "GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos",
+   "url": "https://arxiv.org/abs/2611.40739",
+   "authors": [
+    "Angyuan Ma",
+    "Boyuan Wang",
+    "Bingyao Yu",
+    "Chaojun Ni",
+    "Fengnian Zhang",
+    "Guan Huang",
+    "Guo Li",
+    "Guosheng Zhao"
+   ],
+   "license": "",
+   "code_url": "https://open-gigaai.github.io/giga-world-policy/",
+   "signals": {
+    "hf_upvotes": 14,
+    "github_stars": 0
+   },
+   "topic": "操作抓取",
+   "one_liner": "把人类第一视角视频转成机器人动作，让机械手学会灵巧操作",
+   "one_liner_en": "Turns egocentric human videos into robot actions so dexterous hands learn manipulation",
+   "how_to_try": "需要 Isaac 等仿真环境和 GPU 训练；只有 Mac 16GB 的话，先看项目页视频和数据的格式说明，跑不了训练。",
+   "how_to_try_en": "Needs a GPU and a simulator like Isaac; on a 16GB Mac just watch project videos and study the data format, can't train.",
+   "reason": "用人类视频补充机器人数据的方向有意义，但需要 GPU 和仿真，新手只能看演示，动手门槛高。",
+   "red_flags": [
+    "只有 arXiv 编号和项目页，未见代码或权重公开",
+    "对于没有硬件的初学者，数据规模和训练成本都太大"
+   ],
+   "final": 5.78,
+   "topic_penalty": 0,
+   "significance": 7,
+   "explainability": 6,
+   "wow": 7,
+   "playable": 3,
+   "openness": 5,
+   "learning_value": 7,
+   "heat": 5.87
+  }
+ ],
+ "trend": {
+  "name_en": "World-Action Models with Predictive Video Latents",
+  "name_zh": "世界动作模型（预测式）",
+  "one_liner": "先预测未来画面再决定动作的机器人模型，边看边想再动手。",
+  "one_liner_en": "A robot model that predicts future frames before choosing actions — look, imagine, then act.",
+  "momentum": "持续热",
+  "evidence": [
+   {
+    "kind": "model",
+    "title": "GensPI/Motubrain2.0-Base",
+    "url": "https://huggingface.co/GensPI/Motubrain2.0-Base",
+    "one_liner_en": "A 20B world-action model that reads camera views plus text and outputs robot actions."
+   },
+   {
+    "kind": "model",
+    "title": "GensPI/Motubrain2.0-Nano-Base",
+    "url": "https://huggingface.co/GensPI/Motubrain2.0-Nano-Base",
+    "one_liner_en": "An 8.3B world-action model that predicts video latents and 24-step robot actions from camera views and a task instruction."
+   },
+   {
+    "kind": "paper",
+    "title": "GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos",
+    "url": "https://arxiv.org/abs/2611.40739",
+    "one_liner_en": "Turns egocentric human videos into robot actions so dexterous hands learn manipulation"
+   },
+   {
+    "kind": "repo",
+    "title": "chenyizhi123/Zeta0",
+    "url": "https://github.com/chenyizhi123/Zeta0",
+    "one_liner_en": "A world-action model that foresees future frames and body joints to control a humanoid"
+   },
+   {
+    "kind": "model",
+    "title": "roseannelexie/LeanWAM",
+    "url": "https://huggingface.co/roseannelexie/LeanWAM",
+    "one_liner_en": "A training trick that makes robot world-action models faster and lighter to train with no loss in task performance."
+   },
+   {
+    "kind": "model",
+    "title": "GensPI/Motubrain2.0-Distill",
+    "url": "https://huggingface.co/GensPI/Motubrain2.0-Distill",
+    "one_liner_en": "A 20B world-action model distilled to 4 denoising steps for faster robot control."
+   }
+  ],
+  "runner_ups": [
+   {
+    "name_zh": "第一视角视频转机器人动作",
+    "name_en": "Egocentric Video to Robot Action Transfer",
+    "why": "GigaWorld、RoboCap-10k 等多条内容都在做，数据侧明显升温"
+   },
+   {
+    "name_zh": "智能体自动生成训练数据",
+    "name_en": "Agentic Data Curation for Robot Policies",
+    "why": "Agentic Data Curation、BennuFork、simscale 等都在用代码智能体造数据"
+   }
+  ],
+  "streak": 1
+ }
+}
